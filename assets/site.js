@@ -7,23 +7,37 @@ if (catalog) {
   const empty = document.querySelector("#empty");
   const normalize = (text) =>
     text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[’']/g, "")
       .replace(/[^a-z0-9]+/g, " ")
       .trim();
+  const pageSize = 9;
   let filter = "all";
-  let limit = 9;
-  const entries = cards.map((card) => ({
-    card,
-    tags: card.dataset.tags.split(" "),
-    text: normalize(
+  let limit = pageSize;
+  const labels = new Map(
+    Array.from(filters, (button) => [
+      button.dataset.filter,
+      button.textContent,
+    ]),
+  );
+  const entries = cards.map((card) => {
+    const tags = card.dataset.tags.split(" ");
+    const title = normalize(card.querySelector(".entry b").textContent);
+    const text = normalize(
       [
+        title,
+        title.replaceAll(" ", ""),
+        card.querySelector("small").textContent,
         card.dataset.search,
-        card.dataset.tags,
-        card.querySelector(".entry").textContent,
+        ...tags,
+        ...tags.map((tag) => labels.get(tag)),
       ].join(" "),
-    ),
-  }));
+    );
+    return { card, tags, text };
+  });
+
   function update() {
     const words = normalize(input.value).split(" ");
     let total = 0;
@@ -31,7 +45,8 @@ if (catalog) {
       const match =
         (filter === "all" || tags.includes(filter)) &&
         words.every((word) => text.includes(word));
-      card.hidden = !match || ++total > limit;
+      if (match) total++;
+      card.hidden = !match || total > limit;
     }
     for (const button of filters)
       button.setAttribute(
@@ -42,33 +57,79 @@ if (catalog) {
     more.hidden = total <= limit;
     empty.hidden = total !== 0;
   }
-  input.addEventListener("input", () => {
-    limit = 9;
+  // Keep this history entry independent of other tabs and fresh catalogue visits.
+  function save() {
+    history.replaceState(
+      {
+        ...history.state,
+        catalog: { query: input.value, filter, limit },
+      },
+      "",
+    );
+  }
+  function restore() {
+    const saved = history.state?.catalog;
+    if (saved) {
+      input.value = saved.query;
+      filter = saved.filter;
+      limit = saved.limit;
+    }
     update();
+  }
+  function reset(count) {
+    input.value = "";
+    filter = "all";
+    limit = count;
+    update();
+    save();
+  }
+
+  input.addEventListener("input", () => {
+    limit = pageSize;
+    update();
+    save();
   });
   for (const button of filters)
     button.addEventListener("click", () => {
       filter = button.dataset.filter;
-      limit = 9;
+      limit = pageSize;
       update();
+      save();
     });
   more.addEventListener("click", () => {
     const hidden = cards.filter((card) => card.hidden);
-    limit += 9;
+    limit += pageSize;
     update();
+    save();
     hidden
       .find((card) => !card.hidden)
       ?.querySelector("a")
       .focus({ preventScroll: true });
   });
   empty.querySelector("button").addEventListener("click", () => {
-    filter = "all";
-    input.value = "";
-    update();
+    reset(pageSize);
     input.focus();
   });
-  update();
-  window.addEventListener("pageshow", update);
+
+  for (const link of document.querySelectorAll(
+    'a[href="#games"], a[href="/#games"]',
+  )) {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return;
+      // A repeat click on the current fragment does not fire hashchange.
+      if (location.hash === "#games") reset(cards.length);
+    });
+  }
+  window.addEventListener("hashchange", () => {
+    if (history.state?.catalog) return;
+    if (location.hash === "#games") reset(cards.length);
+    else save();
+  });
+  window.addEventListener("popstate", restore);
+  window.addEventListener("pageshow", restore);
+  restore();
+  if (!history.state?.catalog) save();
 }
 const menu = document.querySelector("header");
 document.addEventListener("click", (e) => {
