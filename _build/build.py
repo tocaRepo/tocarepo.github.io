@@ -142,8 +142,8 @@ def listing(keys):
 def render(path, title, description, body, nodes, game=None):
     preload = ""
     if path == "/":
-        preload = """<link rel="preload" as="image" href="/assets/sky-small.webp" media="(max-width:850px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/sky.webp" media="(min-width:851px)" fetchpriority="high">"""
+        preload = """<link rel="preload" as="image" href="/assets/featured-worlds-small.webp" media="(max-width:850px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/featured-worlds.webp" media="(min-width:851px)" fetchpriority="high">"""
     elif game and (ROOT / f"assets/media/{game}.webp").is_file():
         preload = f'<link rel="preload" as="image" href="/assets/media/{game}-card.webp" media="(max-width:600px)" fetchpriority="high">'
     url = BASE + path

@@ -99,17 +99,19 @@ nav b {
 }
 .hero {
   background:
-    linear-gradient(0deg, var(--ink), transparent 17%),
-    linear-gradient(
-      90deg,
-      #090d1dfc,
-      #0b0f23db 25%,
-      #10143633 51%,
-      transparent 73%
-    ),
-    url(sky.webp) center/cover;
-  height: clamp(510px, 38vw, 660px);
+    linear-gradient(0deg, var(--ink), transparent 16%),
+    linear-gradient(90deg, #090d1dd9, #090d1d99 29%, transparent 51%),
+    url(featured-worlds.webp) right center / cover;
+  min-height: min(37vw, 740px);
+  max-width: 2000px;
+  margin: auto;
   display: flex;
+}
+.hero .wrap {
+  padding-block: min(3vw, 60px);
+}
+.hero h1 {
+  font-size: min(5.9vw, 84px);
 }
 em {
   font: 800 12px jak;
@@ -141,6 +143,22 @@ p {
   max-width: 465px;
   color: #d0d6e9;
   margin-bottom: 31px;
+}
+.hero p {
+  max-width: min(36vw, 465px);
+  font-size: min(1.8vw, 19px);
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .hero .wrap {
+    padding-block: 14px;
+  }
+  .hero h1 {
+    margin-block: 14px;
+  }
+  .hero p {
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
 }
 .btn {
   font-size: 16px;
@@ -377,14 +395,27 @@ aside svg {
     display: block;
   }
   .hero {
-    height: 575px;
-    background:
-      linear-gradient(0deg, var(--ink) 1%, transparent 18%),
-      linear-gradient(#090d1f 15%, #0b0f23df 38%, transparent 65%),
-      url(sky-small.webp) 80% bottom/auto 61% no-repeat;
+    display: block;
+    background: #090d1f;
   }
   .hero .wrap {
-    margin-top: 39px;
+    padding: 36px 0 0;
+  }
+  .hero::after {
+    content: "";
+    display: block;
+    height: min(64vw, 390px);
+    margin-top: 10px;
+    background:
+      linear-gradient(0deg, var(--ink), transparent 15%),
+      linear-gradient(#090d1f, transparent 15%),
+      url(featured-worlds-small.webp) right bottom / auto 100% no-repeat;
+  }
+  .hero h1 {
+    font-size: 51px;
+  }
+  .hero p {
+    max-width: 465px;
   }
   em {
     font-size: 10px;
@@ -778,12 +809,6 @@ aside,
   .pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-  }
-  .hero {
-    background-size:
-      auto,
-      auto,
-      auto 64%;
   }
   .pair h1 {
     font-size: clamp(40px, 11vw, 55px);
