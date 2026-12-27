@@ -319,20 +319,6 @@ def detail(key, app):
         art = f'<picture class="poster"><source media="(max-width:600px)" srcset="/assets/media/{key}-card.webp"><img src="{banner}" alt="{name} artwork" width="1024" height="500" fetchpriority="high"></picture>'
     else:
         art = f'<div class="art"><img src="{icon(key)}" alt="{name} icon" width="192" height="192" fetchpriority="high"></div>'
-    screenshots = []
-    gallery = ""
-    for i, alt in enumerate(app["screens"], 1):
-        src = f"/assets/media/{key}-{i}.webp"
-        screenshots.append(
-            f'<a href="{src}"><img src="/assets/media/{key}-{i}-small.webp" alt="{esc(alt)}" loading="lazy" fetchpriority="low" width="288" height="512"></a>'
-        )
-    if screenshots:
-        gallery = f"""<section><div class="row"><h2>{"App" if is_app else "Game"} screenshots</h2>
-<span class="muted">{ico('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',16)} Tap to enlarge</span></div>
-<div class="shots">{''.join(screenshots)}</div>
-<dialog aria-label="Screenshot viewer"><form method="dialog"><button aria-label="Close">×</button></form>
-<button data-step="-1" aria-label="Previous screenshot">‹</button><img alt="">
-<button data-step="1" aria-label="Next screenshot">›</button></dialog></section>"""
     steps = "".join(
         f"<div><em>0{i}</em><h3>{esc(title)}</h3><p>{esc(copy)}</p></div>"
         for i, (title, copy) in enumerate(app["guide"], 1)
@@ -360,7 +346,7 @@ def detail(key, app):
 <p>{desc}</p>
 <div class="actions">{store(key,True)}<a href="#guide">{guide_title} {down}</a></div>
 </div>{art}</div></div></div>
-<div class="wrap">{gallery}
+<div class="wrap">
 <section id="guide" class="learn"><h2>{guide_title}</h2><div class="grid">{steps}</div></section>
 <section class="faq"><h2>Common questions</h2><div>{faq}</div></section>
 <section><h2>More to explore</h2>{cards(related,True)}
@@ -377,11 +363,6 @@ def detail(key, app):
         "publisher": PUBLISHER,
         "applicationCategory": "LifestyleApplication" if is_app else "GameApplication",
     }
-    if screenshots:
-        product["screenshot"] = [
-            BASE + f"/assets/media/{key}-{i}.webp"
-            for i in range(1, len(screenshots) + 1)
-        ]
     if app["package"]:
         product["downloadUrl"] = play(app)
     if "fullName" in app:

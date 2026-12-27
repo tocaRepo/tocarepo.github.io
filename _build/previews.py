@@ -4,7 +4,7 @@ from subprocess import run
 from build import ROOT, APPS
 
 media = ROOT / "assets/media"
-for key, app in APPS.items():
+for key in APPS:
     banner = media / f"{key}.webp"
     if banner.exists():
         run(
@@ -16,19 +16,6 @@ for key, app in APPS.items():
                 "-quality",
                 "87",
                 media / f"{key}-card.webp",
-            ],
-            check=True,
-        )
-    for i in range(1, len(app["screens"]) + 1):
-        run(
-            [
-                "convert",
-                media / f"{key}-{i}.webp",
-                "-resize",
-                "288x512",
-                "-quality",
-                "76",
-                media / f"{key}-{i}-small.webp",
             ],
             check=True,
         )

@@ -82,33 +82,6 @@ document.addEventListener("keydown", (e) => {
       d.querySelector("summary").focus();
     });
 });
-const viewer = document.querySelector("dialog");
-if (viewer && viewer.showModal) {
-  const images = [...document.querySelectorAll(".shots a")];
-  const large = viewer.querySelector("img");
-  let current = 0;
-  function display(i) {
-    current = (i + images.length) % images.length;
-    large.src = images[current].href;
-    large.alt = images[current].querySelector("img").alt;
-  }
-  images.forEach((a, i) =>
-    a.addEventListener("click", (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      display(i);
-      viewer.showModal();
-    }),
-  );
-  viewer.addEventListener("click", (e) => {
-    if (e.target.dataset.step) display(current + Number(e.target.dataset.step));
-    if (e.target === viewer) viewer.close();
-  });
-  viewer.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") display(current + 1);
-    if (e.key === "ArrowLeft") display(current - 1);
-  });
-}
 
 // A local event for future consent-aware analytics. No storage or network requests.
 document.addEventListener("click", (event) => {

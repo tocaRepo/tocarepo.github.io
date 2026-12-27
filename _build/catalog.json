@@ -28,13 +28,6 @@
         "Who do I control?",
         "You lead the attacking zombies. For a game where you defend the gate against them, try Zombie Base."
       ]
-    ],
-    "screens": [
-      "Lead the horde",
-      "Enter the dungeon",
-      "Fight round by round",
-      "Draft a run",
-      "Build the horde"
     ]
   },
   "break-the-forest-roguelike": {
@@ -66,8 +59,7 @@
         "What kind of roguelike is it?",
         "Break The Forest is a deck builder. The cards you choose shape the tactics available to you."
       ]
-    ],
-    "screens": []
+    ]
   },
   "hexconomy": {
     "name": "Hexconomy",
@@ -98,8 +90,7 @@
         "What is the focus of Hexconomy?",
         "It combines the spatial decisions of a hex board game with building an economy."
       ]
-    ],
-    "screens": []
+    ]
   },
   "objectrogue": {
     "name": "ObjectRogue",
@@ -130,8 +121,7 @@
         "What makes the characters unusual?",
         "In ObjectRogue the objects themselves take the role normally given to a hero."
       ]
-    ],
-    "screens": []
+    ]
   },
   "monster-admin": {
     "name": "Monster Admin: Idle Clicker",
@@ -162,8 +152,7 @@
         "Whose side am I on?",
         "You manage the monsters. The heroes are the ones threatening your lair."
       ]
-    ],
-    "screens": []
+    ]
   },
   "tiny-order-idle-clicker": {
     "name": "Tiny Order: Idle Clicker",
@@ -193,8 +182,7 @@
         "What do I manage?",
         "You guide a small occult order as it grows into a larger cult."
       ]
-    ],
-    "screens": []
+    ]
   },
   "the-stone-zombie-idle-clicker": {
     "name": "The Stone: Zombie Idle Clicker",
@@ -224,8 +212,7 @@
         "Is this a tower defense game?",
         "The Stone focuses on tapping and idle progress. Try Zombie Base for a defensive battle."
       ]
-    ],
-    "screens": []
+    ]
   },
   "midnight-mug-cafe-idle-clicker": {
     "name": "Midnight Mug Cafe",
@@ -256,8 +243,7 @@
         "Who visits the café?",
         "The customers are cryptids, giving this idle coffee shop a supernatural twist."
       ]
-    ],
-    "screens": []
+    ]
   },
   "illuminati-conspiracy-idle-clicker": {
     "name": "Illuminati Clicker",
@@ -287,13 +273,6 @@
         "Can I progress between sessions?",
         "The game includes offline rewards. Check your earnings when you return."
       ]
-    ],
-    "screens": [
-      "Tap for gold",
-      "Invasion",
-      "UFO hangar",
-      "Upgrades",
-      "Secret operations"
     ],
     "fullName": "Illuminati Conspiracy Idle Clicker"
   },
@@ -325,8 +304,7 @@
         "How does Sorty differ from Image Color Pouring?",
         "In Sorty the goal is to separate the liquids by color. In Image Color Pouring you also use the colors to paint a picture."
       ]
-    ],
-    "screens": []
+    ]
   },
   "trend-swipe": {
     "name": "Trend Swipe",
@@ -357,8 +335,7 @@
         "What kind of puzzle is this?",
         "Trend Swipe is a matching game built around color recognition and swiping."
       ]
-    ],
-    "screens": []
+    ]
   },
   "72-days": {
     "name": "72 Days",
@@ -388,13 +365,6 @@
         "What role does television play?",
         "You direct the broadcast yourself. The TV decisions are part of the wider struggle for influence."
       ]
-    ],
-    "screens": [
-      "Rule the world",
-      "Direct live TV",
-      "Plan a route",
-      "Give the order",
-      "Face protests"
     ]
   },
   "bingo": {
@@ -425,13 +395,6 @@
         "How many numbers are in the draw?",
         "Bingo uses a board of 90 numbers. You choose when to reset it."
       ]
-    ],
-    "screens": [
-      "Draw a number",
-      "Track previous draws",
-      "All 90 numbers",
-      "Reset controls",
-      "New round"
     ]
   },
   "ghigliottina": {
@@ -462,13 +425,6 @@
         "Can I practice first?",
         "Yes. Use Allenamento to practice before trying a timed challenge."
       ]
-    ],
-    "screens": [
-      "Timed challenge",
-      "Hard mode",
-      "Practice mode",
-      "Five clues",
-      "Winning a round"
     ]
   },
   "indovinelli-android": {
@@ -500,13 +456,6 @@
         "What language are the riddles in?",
         "The riddles and answers are in Italian."
       ]
-    ],
-    "screens": [
-      "Riddle selection",
-      "Guess the answer",
-      "Solution",
-      "Saving a riddle",
-      "Favorites"
     ]
   },
   "barzellette-tristi-e-freddure-android": {
@@ -538,13 +487,6 @@
         "What is a freddura?",
         "It’s a short, often deliberately corny Italian joke or pun."
       ]
-    ],
-    "screens": [
-      "Welcome screen",
-      "Italian wordplay",
-      "Saving a joke",
-      "Next joke",
-      "Favorites"
     ]
   },
   "squeaky-toys": {
@@ -575,8 +517,7 @@
         "Should I give the phone to my dog?",
         "Keep the device in your hand and out of chewing range. The sound is the toy."
       ]
-    ],
-    "screens": []
+    ]
   },
   "doomsday-refuge-idle": {
     "name": "Doomsday Refuge: Idle",
@@ -607,8 +548,7 @@
         "What am I building?",
         "Your project is a shelter in a post-apocalyptic world, with an emphasis on idle survival management."
       ]
-    ],
-    "screens": []
+    ]
   },
   "code-bad-vibes-good": {
     "name": "Code Bad, Vibes Good: Idle",
@@ -640,8 +580,7 @@
         "Do I need coding experience?",
         "The focus is on running a simulated startup and making growth decisions."
       ]
-    ],
-    "screens": []
+    ]
   },
   "dust-and-glory-gladiators": {
     "name": "Dust and Glory: Gladiators",
@@ -673,13 +612,6 @@
         "What is a ludus?",
         "A ludus is a gladiator school. You manage the school and train the fighters who represent it."
       ]
-    ],
-    "screens": [
-      "Arena fight",
-      "Scouting rivals",
-      "Training",
-      "Recruitment",
-      "Missions"
     ]
   },
   "spawn-the-aliens": {
@@ -712,8 +644,7 @@
         "Do I build the towers?",
         "You are on the attacking side. Your job is to get the aliens through the defense."
       ]
-    ],
-    "screens": []
+    ]
   },
   "paw-sprint-cat-game": {
     "name": "PawSprint: Cat Game",
@@ -743,8 +674,7 @@
         "Who plays PawSprint?",
         "It’s designed for cats, with a person nearby to supervise and protect the device."
       ]
-    ],
-    "screens": []
+    ]
   },
   "idle-disclosure-ufo-uap": {
     "name": "Idle Disclosure: UFO and UAP",
@@ -774,8 +704,7 @@
         "What does UAP mean?",
         "UAP stands for unidentified anomalous phenomena, the subject of your fictional intelligence work."
       ]
-    ],
-    "screens": []
+    ]
   },
   "loud-invasion": {
     "name": "Loud Invasion",
@@ -808,13 +737,6 @@
         "What happens when I leave?",
         "Loud Invasion includes offline progress that you can check when you return."
       ]
-    ],
-    "screens": [
-      "Battle",
-      "Drones",
-      "Arsenal",
-      "Frontier",
-      "Offline earnings"
     ]
   },
   "clicking-mars": {
@@ -845,8 +767,7 @@
         "How do I earn gold?",
         "The ship is your starting point. Tap it to collect gold."
       ]
-    ],
-    "screens": []
+    ]
   },
   "destroy-earth-god-simulator": {
     "name": "Destroy Earth: God Simulator",
@@ -877,8 +798,7 @@
         "What is the goal?",
         "Explore how much destruction you can cause with the powers available to you."
       ]
-    ],
-    "screens": []
+    ]
   },
   "dream-journal": {
     "name": "Dream Journal (Lucid Dream)",
@@ -908,13 +828,6 @@
         "Where are entries stored?",
         "Entries are stored on your device. Exports and Android backups may keep additional copies. See the privacy policy for details."
       ]
-    ],
-    "screens": [
-      "Journal",
-      "Writing an entry",
-      "Moods",
-      "Statistics",
-      "Guide"
     ]
   },
   "glory-doesnt-pay-rent": {
@@ -946,8 +859,7 @@
         "Am I playing as the hero?",
         "You run the shop that serves the heroes, taking the role of a fantasy merchant."
       ]
-    ],
-    "screens": []
+    ]
   },
   "image-color-pouring": {
     "name": "Image Color Pouring",
@@ -985,13 +897,6 @@
         "How do I unlock the sticker world?",
         "Paint the koi and choose Visit World to meet the tabby, fox and koi."
       ]
-    ],
-    "screens": [
-      "Pour colors to paint a cat",
-      "Unlock a glass by painting the owl",
-      "Fox and bunny duet",
-      "Sticker album",
-      "Mossy Meadow"
     ]
   },
   "island-to-stars": {
@@ -1023,8 +928,7 @@
         "Where does the city start?",
         "You begin on an island with a limited area to build on."
       ]
-    ],
-    "screens": []
+    ]
   },
   "last-clean-sock": {
     "name": "Last Clean Sock: Tower Defense",
@@ -1055,8 +959,7 @@
         "What am I defending?",
         "Your last clean sock is the target in this laundry-themed tower defense game."
       ]
-    ],
-    "screens": []
+    ]
   },
   "rug-restore-cleaning-tycoon": {
     "name": "Rug Restore: Cleaning Tycoon",
@@ -1087,8 +990,7 @@
         "What does the tycoon element add?",
         "Each cleaning job is part of managing a growing rug restoration business."
       ]
-    ],
-    "screens": []
+    ]
   },
   "scrapyard-hero-roguelike": {
     "name": "Scrapyard Hero: Roguelike",
@@ -1119,8 +1021,7 @@
         "What kind of game is Scrapyard Hero?",
         "It’s a combat-focused roguelike set in a wasteland. Each attempt gives you another chance to push further."
       ]
-    ],
-    "screens": []
+    ]
   },
   "zombie-base": {
     "name": "Zombie Base",
@@ -1152,13 +1053,6 @@
         "You defend the base against zombies. To switch sides and lead a horde, try You Are Zombies."
       ]
     ],
-    "screens": [
-      "Hold back the horde",
-      "Face the golem",
-      "Hold the gate",
-      "Survival draft",
-      "Grow the base"
-    ],
     "fullName": "Zombie Base: Tower Defense TD"
   },
   "duck-the-brave-duck": {
@@ -1189,8 +1083,7 @@
         "Does the course have a finish line?",
         "The game is an endless runner. The challenge is to keep going for as long as you can."
       ]
-    ],
-    "screens": []
+    ]
   },
   "worship-and-wrath": {
     "name": "Worship and Wrath",
@@ -1221,7 +1114,6 @@
         "It’s a god simulator centered on using powers through taps."
       ]
     ],
-    "screens": [],
     "listed": false
   }
 }

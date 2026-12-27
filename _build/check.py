@@ -79,7 +79,9 @@ def check():
         if path.strip("/") in APPS:
             app = APPS[path.strip("/")]
             assert stores == ([play(app)] if app["package"] else [])
-            assert len(page.values("img", "src", loading="lazy")) >= len(app["screens"])
+            assert "screenshot" not in source.lower(), path
+            assert 'class="shots"' not in source, path
+            assert 'id="guide"' in source, path
     print(
         "Verified",
         len(urls),

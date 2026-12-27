@@ -51,7 +51,6 @@ em,
 .entry,
 .actions,
 .actions a:not(.btn),
-.muted,
 .legal {
   display: flex;
   align-items: center;
@@ -323,16 +322,6 @@ aside svg {
 .actions a:not(.btn) {
   color: #f4f5ff;
 }
-.shots {
-  display: flex;
-  gap: 17px;
-}
-.shots a {
-  width: calc((100% - 68px) / 5);
-  border-radius: 17px;
-  outline: 1px solid #ffffff20;
-}
-.muted,
 .legal {
   color: var(--text);
   font-size: 14px;
@@ -374,8 +363,7 @@ aside svg {
   }
   nav,
   header .outline,
-  aside,
-  .muted {
+  aside {
     display: none;
   }
   .brand {
@@ -501,14 +489,6 @@ aside svg {
   }
   .poster {
     border-radius: 16px;
-  }
-  .shots {
-    overflow-x: auto;
-    gap: 9px;
-  }
-  .shots a {
-    width: 44%;
-    border-radius: 10px;
   }
   .learn .grid {
     gap: 24px;
@@ -766,21 +746,6 @@ aside,
 .intro .btn {
   margin-top: 20px;
 }
-.shots img {
-  display: block;
-  border-radius: inherit;
-  width: 100%;
-  height: auto;
-}
-.shots a {
-  flex-shrink: 0;
-  scroll-snap-align: start;
-  cursor: zoom-in;
-}
-.shots {
-  scroll-snap-type: x mandatory;
-  padding: 4px 0;
-}
 .faq summary {
   font-weight: 700;
   justify-content: space-between;
@@ -795,47 +760,6 @@ aside,
 }
 .faq p {
   overflow-wrap: anywhere;
-}
-dialog {
-  margin: auto;
-  border: 0;
-  background: none;
-  overflow: visible;
-}
-dialog::backdrop {
-  background: #03050bef;
-}
-dialog img {
-  display: block;
-  max-height: 88svh;
-  max-width: 84vw;
-  border-radius: 14px;
-}
-dialog button {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  background: var(--card);
-  border: 1px solid #ffffff42;
-  color: white;
-  border-radius: 50%;
-  font-size: 28px;
-  line-height: 1;
-}
-dialog [data-step] {
-  top: 48%;
-  left: -58px;
-}
-dialog [data-step="1"] {
-  left: auto;
-  right: -58px;
-}
-dialog form button {
-  top: -18px;
-  right: -18px;
-}
-body:has(dialog[open]) {
-  overflow: hidden;
 }
 @media (max-width: 1160px) {
   .features,
@@ -879,15 +803,6 @@ body:has(dialog[open]) {
   .faq summary {
     font-size: 16px;
   }
-  .dialog {
-    max-width: 88vw;
-  }
-  dialog [data-step] {
-    left: -20px;
-  }
-  dialog [data-step="1"] {
-    right: -20px;
-  }
 }
 @media (max-width: 600px) {
   .features {
@@ -896,10 +811,6 @@ body:has(dialog[open]) {
   .quick {
     margin: 0 13px;
     gap: 12px;
-  }
-  .shots {
-    margin-right: -5%;
-    padding-right: 5%;
   }
   .legal {
     gap: 14px;
