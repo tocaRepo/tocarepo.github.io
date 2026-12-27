@@ -1,63 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Squeaky Toys</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            min-height: 100vh;
-            margin: 0;
-            background-color: #1a1a1a;
-            color: #f2f2f2;
-        }
-        .container {
-            max-width: 400px;
-            padding: 20px;
-        }
-        .logo {
-            width: 200px; 
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
-        h1 {
-            font-size: 2em;
-            margin: 10px 0;
-        }
-        .links {
-            margin-top: 20px;
-        }
-        .links a {
-            color: #76c7c0;
-            text-decoration: none;
-            font-size: 1em;
-            margin: 0 10px;
-        }
-        .links a:hover {
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeaky Toys – Dog sounds | Aeolian codelab</title>
+<meta name="description" content="Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.">
+<link rel="canonical" href="https://aeoliancodelab.uk/squeaky-toys/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aeolian codelab">
+<meta property="og:url" content="https://aeoliancodelab.uk/squeaky-toys/">
+<meta property="og:title" content="Squeaky Toys – Dog sounds | Aeolian codelab">
+<meta property="og:description" content="Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.">
+<meta property="og:image" content="https://aeoliancodelab.uk/assets/share/squeaky-toys.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squeaky Toys – Dog sounds | Aeolian codelab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Squeaky Toys – Dog sounds | Aeolian codelab">
+<meta name="twitter:description" content="Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.">
+<meta name="twitter:image" content="https://aeoliancodelab.uk/assets/share/squeaky-toys.jpg">
+<link rel="icon" href="/assets/icons/squeaky-toys.webp">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://aeoliancodelab.uk/#studio",
+      "name": "Aeolian codelab",
+      "url": "https://aeoliancodelab.uk/",
+      "logo": "https://aeoliancodelab.uk/assets/mark.svg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://aeoliancodelab.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Android apps",
+          "item": "https://aeoliancodelab.uk/apps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Squeaky Toys",
+          "item": "https://aeoliancodelab.uk/squeaky-toys/"
+        }
+      ]
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Squeaky Toys",
+      "genre": "Dog sounds",
+      "url": "https://aeoliancodelab.uk/squeaky-toys/",
+      "description": "Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.",
+      "operatingSystem": "Android",
+      "image": "https://aeoliancodelab.uk/assets/icons/squeaky-toys.webp",
+      "publisher": {
+        "@id": "https://aeoliancodelab.uk/#studio"
+      },
+      "applicationCategory": "LifestyleApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.dogapp.squeakytoy"
+    }
+  ]
+}</script>
 </head>
 <body>
-    <div class="container">
-        <img src="logo.png" alt="Squeaky Toys Logo" class="logo">
-        <h1>Squeaky Toys</h1>
-        <p>A Dog App Friendly</p>
-        
-        <div class="links">
-            <a href="./documents/privacy.html" target="_blank">Privacy Policy</a>
-            <a href="./documents/termsandcondition.html" target="_blank">Terms & Conditions</a>
-        </div>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a href="/" aria-label="Aeolian codelab home"><b class="brand"><svg width="38" height="34" viewBox="0 0 38 34" fill="#64f3d2"><path d="M0 33v-8h4v-8h4V9h4V1h12v8h-4v8h-4v8h-4v8z"/><path d="M18 33v-7h4v-8h4v-6h3v6h4v8h4v7z" fill="#a396ff"/></svg>Aeolian<span>codelab</span></b></a>
+<nav aria-label="Main"><a href="/#games">Games &amp; apps</a>
+<details><summary>Genres <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dropdown"><a href="/idle-games/">Idle games</a><a href="/tower-defense-games/">Tower defense games</a><a href="/puzzle-games/">Puzzle games</a><a href="/strategy-games/">Strategy games</a><a href="/roguelike-games/">Roguelike games</a><a href="/simulation-games/">Simulation games</a><a href="/party-trivia-games/">Party &amp; trivia games</a><a href="/action-games/">Action games</a><a href="/apps/">Android apps</a></div></details>
+<a href="/#studio">Studio</a></nav>
+<a class="outline" href="mailto:aeoliancodelab@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Contact</a>
+<details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></summary>
+<div class="dropdown"><a href="/#games">Games &amp; apps</a><a href="/idle-games/">Idle games</a><a href="/tower-defense-games/">Tower defense games</a><a href="/puzzle-games/">Puzzle games</a><a href="/strategy-games/">Strategy games</a><a href="/roguelike-games/">Roguelike games</a><a href="/simulation-games/">Simulation games</a><a href="/party-trivia-games/">Party &amp; trivia games</a><a href="/action-games/">Action games</a><a href="/apps/">Android apps</a><a href="/#studio">Studio</a><a href="mailto:aeoliancodelab@gmail.com">Contact</a></div></details>
+</div></header>
+<main id="main"><div class="top"><div class="wrap">
+<div class="bread"><a href="/#games">Games &amp; apps</a> / <a href="/apps/">Android apps</a> / <b>Squeaky Toys</b></div>
+<div class="pair"><div><em><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></svg> DOG SOUNDS · ANDROID</em><h1>Squeaky <span>Toys</span></h1>
+<p>Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.</p>
+<div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.dogapp.squeakytoy" aria-label="Get Squeaky Toys on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg>Get it on Google Play <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#guide">How to use it <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</div><div class="art"><img src="/assets/icons/squeaky-toys.webp" alt="Squeaky Toys icon" width="192" height="192" fetchpriority="high"></div></div></div></div>
+<div class="wrap">
+<section id="guide" class="learn"><h2>How to use it</h2><div class="grid"><div><em>01</em><h3>Start quietly</h3><p>Set the volume low before you play a sound.</p></div><div><em>02</em><h3>Try a squeak</h3><p>Keep your phone in your hand and watch how your dog reacts.</p></div><div><em>03</em><h3>Take a break</h3><p>Stop if the sound bothers your dog.</p></div></div></section>
+<section class="faq"><h2>Common questions</h2><div><details open><summary>Should I give the phone to my dog?</summary><p>Keep the device in your hand and out of chewing range. The sound is the toy.</p></details><details><summary>How can I get support for Squeaky Toys?</summary><p>Email aeoliancodelab@gmail.com with the title, your Android device model and a description of what happened.</p></details></div></section>
+<section><h2>More to explore</h2><div class="grid games"><article data-tags="party app" data-search="indovinelli android riddles italian trivia quiz app">
+<a class="entry" href="/indovinelli-android/"><img src="/assets/icons/indovinelli-android.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Indovinelli</b><small>Italian riddles</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</article>
+<article data-tags="app party" data-search="barzellette tristi freddure android jokes italian humor app">
+<a class="entry" href="/barzellette-tristi-e-freddure-android/"><img src="/assets/icons/barzellette-tristi-e-freddure-android.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Barzellette Tristi e Freddure</b><small>Italian jokes</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</article>
+<article data-tags="app" data-search="pawsprint cat game cats paw sprint pet app">
+<a class="entry" href="/paw-sprint-cat-game/"><img src="/assets/icons/paw-sprint-cat-game.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>PawSprint: Cat Game</b><small>Cat game</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</article></div>
+<div class="legal"><a href="documents/privacy.html">Privacy policy <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="documents/termsandcondition.html">Terms &amp; conditions <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></section></div></main>
+<footer><div class="wrap"><a href="/"><b class="brand"><svg width="38" height="34" viewBox="0 0 38 34" fill="#64f3d2"><path d="M0 33v-8h4v-8h4V9h4V1h12v8h-4v8h-4v8h-4v8z"/><path d="M18 33v-7h4v-8h4v-6h3v6h4v8h4v7z" fill="#a396ff"/></svg>Aeolian<span>codelab</span></b></a><span>© 2026 Aeolian codelab</span>
+<aside><a href="/#games">All games</a><a href="/#studio">Studio</a><a href="mailto:aeoliancodelab@gmail.com">Contact <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside></div></footer>
 </body>
 </html>
-

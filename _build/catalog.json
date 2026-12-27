@@ -1,0 +1,1227 @@
+{
+  "you-are-the-zombies": {
+    "name": "You Are Zombies",
+    "genre": "Reverse tower defense",
+    "categories": [
+      "tower-defense",
+      "strategy"
+    ],
+    "package": "com.youarethezombies.reverse.towerdefense",
+    "keywords": "you are the zombies reverse tower defense strategy undead apocalypse",
+    "description": "Lead a zombie horde through a dungeon, draft your next move and break through the defenders one round at a time.",
+    "guide": [
+      [
+        "Enter the dungeon",
+        "Take the side of the undead and send your horde into the first fight."
+      ],
+      [
+        "Draft your run",
+        "Choose a draft option that helps your zombies get past the next defense."
+      ],
+      [
+        "Build the horde",
+        "Watch which defenders stop your advance and adjust your next round."
+      ]
+    ],
+    "faq": [
+      [
+        "Who do I control?",
+        "You lead the attacking zombies. For a game where you defend the gate against them, try Zombie Base."
+      ]
+    ],
+    "screens": [
+      "Lead the horde",
+      "Enter the dungeon",
+      "Fight round by round",
+      "Draft a run",
+      "Build the horde"
+    ]
+  },
+  "break-the-forest-roguelike": {
+    "name": "Break The Forest",
+    "genre": "Deck building",
+    "categories": [
+      "roguelike",
+      "strategy"
+    ],
+    "package": "com.breaktheforest.cardroguelike",
+    "keywords": "break the forest roguelike deck builder card game forest tactical",
+    "description": "Take a deck of cards into the forest and shape a new strategy with each roguelike run.",
+    "guide": [
+      [
+        "Study your hand",
+        "Look for cards that help with the threat in front of you."
+      ],
+      [
+        "Build a deck",
+        "Pick cards that work with the ones you already have."
+      ],
+      [
+        "Try a new run",
+        "Change your card choices when you return to the forest."
+      ]
+    ],
+    "faq": [
+      [
+        "What kind of roguelike is it?",
+        "Break The Forest is a deck builder. The cards you choose shape the tactics available to you."
+      ]
+    ],
+    "screens": []
+  },
+  "hexconomy": {
+    "name": "Hexconomy",
+    "genre": "Economic strategy",
+    "categories": [
+      "strategy",
+      "simulation"
+    ],
+    "package": "com.hexconomy.cardstrategyboardgame",
+    "keywords": "hexconomy economic empire hexagons strategy city builder economy",
+    "description": "Build an economic empire on a board of hexagons. Decide where to expand and how each new tile fits your plan.",
+    "guide": [
+      [
+        "Read the board",
+        "Look at the hexagons around your starting area."
+      ],
+      [
+        "Plan an expansion",
+        "Consider what your economy needs before choosing your next move."
+      ],
+      [
+        "Connect your choices",
+        "Check how the board has changed before committing to another tile."
+      ]
+    ],
+    "faq": [
+      [
+        "What is the focus of Hexconomy?",
+        "It combines the spatial decisions of a hex board game with building an economy."
+      ]
+    ],
+    "screens": []
+  },
+  "objectrogue": {
+    "name": "ObjectRogue",
+    "genre": "Roguelike",
+    "categories": [
+      "roguelike",
+      "strategy"
+    ],
+    "package": "com.objectrogue.play.as.anything",
+    "keywords": "objectrogue object rogue play as anything roguelike experimental",
+    "description": "Play as everyday objects in an experimental roguelike. See how an unlikely choice of character changes your next run.",
+    "guide": [
+      [
+        "Meet your object",
+        "Look at what your unusual character can do."
+      ],
+      [
+        "Experiment",
+        "Try a different approach when a familiar tactic fails."
+      ],
+      [
+        "Play again",
+        "Compare runs with different objects to find your favorite."
+      ]
+    ],
+    "faq": [
+      [
+        "What makes the characters unusual?",
+        "In ObjectRogue the objects themselves take the role normally given to a hero."
+      ]
+    ],
+    "screens": []
+  },
+  "monster-admin": {
+    "name": "Monster Admin: Idle Clicker",
+    "genre": "Monster management",
+    "categories": [
+      "idle",
+      "strategy"
+    ],
+    "package": "monster.admin.idle.clicker",
+    "keywords": "monster admin idle clicker manage monsters fight heroes fantasy goblin admin",
+    "description": "Run a monster lair and put your creatures to work against invading heroes in this idle management game.",
+    "guide": [
+      [
+        "Meet the monsters",
+        "See which creatures are ready to defend your lair."
+      ],
+      [
+        "Manage the lair",
+        "Choose where to put your effort as your monster operation grows."
+      ],
+      [
+        "Face the heroes",
+        "Watch your monsters fight and look for the weakest part of your defense."
+      ]
+    ],
+    "faq": [
+      [
+        "Whose side am I on?",
+        "You manage the monsters. The heroes are the ones threatening your lair."
+      ]
+    ],
+    "screens": []
+  },
+  "tiny-order-idle-clicker": {
+    "name": "Tiny Order: Idle Clicker",
+    "genre": "Idle clicker",
+    "categories": [
+      "idle"
+    ],
+    "package": "com.tinyorder.idle.cult.clicker",
+    "keywords": "tiny order idle clicker cult grow magic occult",
+    "description": "Start a tiny cult and grow your following with a little occult magic and a steady stream of upgrades.",
+    "guide": [
+      [
+        "Gather followers",
+        "Start small and tap to grow your order."
+      ],
+      [
+        "Pick an upgrade",
+        "Choose how to invest in your cult’s next stage of growth."
+      ],
+      [
+        "Expand the order",
+        "See what changes as your following gets bigger."
+      ]
+    ],
+    "faq": [
+      [
+        "What do I manage?",
+        "You guide a small occult order as it grows into a larger cult."
+      ]
+    ],
+    "screens": []
+  },
+  "the-stone-zombie-idle-clicker": {
+    "name": "The Stone: Zombie Idle Clicker",
+    "genre": "Zombie clicker",
+    "categories": [
+      "idle"
+    ],
+    "package": "com.thestone.zombieidleclicker",
+    "keywords": "the stone zombie idle clicker undead upgrades click your way to the top",
+    "description": "Tap your way through a zombie idle game where small gains add up as the undead close in.",
+    "guide": [
+      [
+        "Start tapping",
+        "Build up your first gains with a few clicks."
+      ],
+      [
+        "Watch the pace",
+        "Compare what each tap earns with the progress you make over time."
+      ],
+      [
+        "Keep climbing",
+        "Use your progress to push further through the zombie challenge."
+      ]
+    ],
+    "faq": [
+      [
+        "Is this a tower defense game?",
+        "The Stone focuses on tapping and idle progress. Try Zombie Base for a defensive battle."
+      ]
+    ],
+    "screens": []
+  },
+  "midnight-mug-cafe-idle-clicker": {
+    "name": "Midnight Mug Cafe",
+    "genre": "Café management",
+    "categories": [
+      "idle",
+      "simulation"
+    ],
+    "package": "com.midnightmug.cafe.idle.cliker",
+    "keywords": "midnight mug cafe idle clicker cryptids cafe cozy monsters coffee idle co coffee cafe clicker cliker",
+    "description": "Serve coffee to cryptids and turn a little midnight café into a bustling stop for unusual guests.",
+    "guide": [
+      [
+        "Open the café",
+        "Welcome the first cryptids through the door."
+      ],
+      [
+        "Serve a round",
+        "Keep the coffee coming as the café gets busier."
+      ],
+      [
+        "Expand",
+        "Put your earnings into café upgrades."
+      ]
+    ],
+    "faq": [
+      [
+        "Who visits the café?",
+        "The customers are cryptids, giving this idle coffee shop a supernatural twist."
+      ]
+    ],
+    "screens": []
+  },
+  "illuminati-conspiracy-idle-clicker": {
+    "name": "Illuminati Clicker",
+    "genre": "Idle clicker",
+    "categories": [
+      "idle"
+    ],
+    "package": "com.nwo.order.world.illuminaticonspiracy",
+    "keywords": "illuminati conspiracy idle clicker secret society click your way to the top",
+    "description": "Tap for gold, assemble a UFO fleet and direct secret operations from inside a shadowy society.",
+    "guide": [
+      [
+        "Gather gold",
+        "Tap to fund your first upgrades."
+      ],
+      [
+        "Visit the hangar",
+        "Check your UFOs and prepare for an invasion."
+      ],
+      [
+        "Run operations",
+        "Put your upgrades to work on secret missions."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I progress between sessions?",
+        "The game includes offline rewards. Check your earnings when you return."
+      ]
+    ],
+    "screens": [
+      "Tap for gold",
+      "Invasion",
+      "UFO hangar",
+      "Upgrades",
+      "Secret operations"
+    ],
+    "fullName": "Illuminati Conspiracy Idle Clicker"
+  },
+  "sorty-site": {
+    "name": "Sorty - Liquid Puzzle Game",
+    "genre": "Color sorting",
+    "categories": [
+      "puzzle"
+    ],
+    "package": "com.sorty.liquid.puzzle.sort",
+    "keywords": "sorty liquid puzzle game sorting colors bottles puzzle",
+    "description": "Separate colorful liquids one pour at a time. Find space to move a buried color without undoing your earlier work.",
+    "guide": [
+      [
+        "Find a match",
+        "Look for the same color at the top of two bottles."
+      ],
+      [
+        "Make space",
+        "Use a spare bottle to move a layer that blocks your next pour."
+      ],
+      [
+        "Finish the sort",
+        "Group the colors until each bottle holds a single color."
+      ]
+    ],
+    "faq": [
+      [
+        "How does Sorty differ from Image Color Pouring?",
+        "In Sorty the goal is to separate the liquids by color. In Image Color Pouring you also use the colors to paint a picture."
+      ]
+    ],
+    "screens": []
+  },
+  "trend-swipe": {
+    "name": "Trend Swipe",
+    "genre": "Matching puzzle",
+    "categories": [
+      "puzzle",
+      "arcade"
+    ],
+    "package": "com.trend.swipe.color.matching.game",
+    "keywords": "trend swipe matching game swipe puzzle casual",
+    "description": "Spot a color match and swipe to make your choice in a quick puzzle game for Android.",
+    "guide": [
+      [
+        "Look for matches",
+        "Check the colors before you move."
+      ],
+      [
+        "Swipe",
+        "Make your choice with a swipe."
+      ],
+      [
+        "Repeat",
+        "Find the next match as the colors change."
+      ]
+    ],
+    "faq": [
+      [
+        "What kind of puzzle is this?",
+        "Trend Swipe is a matching game built around color recognition and swiping."
+      ]
+    ],
+    "screens": []
+  },
+  "72-days": {
+    "name": "72 Days",
+    "genre": "World strategy",
+    "categories": [
+      "strategy"
+    ],
+    "package": "com.seventytwo.days.illuminaty.conspiracy",
+    "keywords": "72 days world control strategy conquest",
+    "description": "Direct live TV, plan a route and give the orders in a bid for world control. Can your plans survive the protests?",
+    "guide": [
+      [
+        "Take the controls",
+        "Choose what goes out on live television."
+      ],
+      [
+        "Plan your route",
+        "Decide where to act and give the order."
+      ],
+      [
+        "Watch the reaction",
+        "Follow the headlines and respond to protests as your plans unfold."
+      ]
+    ],
+    "faq": [
+      [
+        "What role does television play?",
+        "You direct the broadcast yourself. The TV decisions are part of the wider struggle for influence."
+      ]
+    ],
+    "screens": [
+      "Rule the world",
+      "Direct live TV",
+      "Plan a route",
+      "Give the order",
+      "Face protests"
+    ]
+  },
+  "bingo": {
+    "name": "Bingo",
+    "genre": "Number draw",
+    "categories": [
+      "party"
+    ],
+    "package": "com.estrazione.bingo.christmas.natale.tombola.bingo",
+    "keywords": "bingo party game classic number 90",
+    "description": "Host a round of 90-ball bingo on your phone. Draw numbers one at a time and check what has already been called.",
+    "guide": [
+      [
+        "Start the draw",
+        "Tap to draw a number and call it out to your players."
+      ],
+      [
+        "Track the round",
+        "Check previous draws on the number board."
+      ],
+      [
+        "Reset when ready",
+        "Finish the round before clearing the board for the next game."
+      ]
+    ],
+    "faq": [
+      [
+        "How many numbers are in the draw?",
+        "Bingo uses a board of 90 numbers. You choose when to reset it."
+      ]
+    ],
+    "screens": [
+      "Draw a number",
+      "Track previous draws",
+      "All 90 numbers",
+      "Reset controls",
+      "New round"
+    ]
+  },
+  "ghigliottina": {
+    "name": "Ghigliottina",
+    "genre": "Word quiz",
+    "categories": [
+      "party"
+    ],
+    "package": "com.calendapp.ghigliottina.eredita",
+    "keywords": "ghigliottina word quiz italian game party trivia",
+    "description": "Find the Italian word that connects five clues. Practice at your own pace or take on the clock.",
+    "guide": [
+      [
+        "Read the clues",
+        "Consider the different meanings of each Italian word."
+      ],
+      [
+        "Find the link",
+        "Try pairing a possible answer with all five clues."
+      ],
+      [
+        "Check your answer",
+        "Submit the word and try another round in a harder mode."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I practice first?",
+        "Yes. Use Allenamento to practice before trying a timed challenge."
+      ]
+    ],
+    "screens": [
+      "Timed challenge",
+      "Hard mode",
+      "Practice mode",
+      "Five clues",
+      "Winning a round"
+    ]
+  },
+  "indovinelli-android": {
+    "name": "Indovinelli",
+    "genre": "Italian riddles",
+    "categories": [
+      "party",
+      "app"
+    ],
+    "package": "com.parole.indovinelli",
+    "keywords": "indovinelli android riddles italian trivia quiz app",
+    "description": "Read an Italian riddle, make a guess and reveal the answer. Save the trickiest ones to challenge your friends later.",
+    "guide": [
+      [
+        "Pick a riddle",
+        "Read the Italian prompt to yourself or aloud."
+      ],
+      [
+        "Guess first",
+        "Give everyone time to answer before revealing the solution."
+      ],
+      [
+        "Save a favorite",
+        "Keep the riddles you want to revisit."
+      ]
+    ],
+    "faq": [
+      [
+        "What language are the riddles in?",
+        "The riddles and answers are in Italian."
+      ]
+    ],
+    "screens": [
+      "Riddle selection",
+      "Guess the answer",
+      "Solution",
+      "Saving a riddle",
+      "Favorites"
+    ]
+  },
+  "barzellette-tristi-e-freddure-android": {
+    "name": "Barzellette Tristi e Freddure",
+    "genre": "Italian jokes",
+    "categories": [
+      "app",
+      "party"
+    ],
+    "package": "it.parole.freddure.barzellette",
+    "keywords": "barzellette tristi freddure android jokes italian humor app",
+    "description": "Find short Italian jokes and deadpan one-liners. Save your favorite freddure for the next time the conversation goes quiet.",
+    "guide": [
+      [
+        "Pick a joke",
+        "Open a freddura and read the setup."
+      ],
+      [
+        "Share the punchline",
+        "Read it aloud or move on to another joke."
+      ],
+      [
+        "Keep the best",
+        "Save a favorite to find it again later."
+      ]
+    ],
+    "faq": [
+      [
+        "What is a freddura?",
+        "It’s a short, often deliberately corny Italian joke or pun."
+      ]
+    ],
+    "screens": [
+      "Welcome screen",
+      "Italian wordplay",
+      "Saving a joke",
+      "Next joke",
+      "Favorites"
+    ]
+  },
+  "squeaky-toys": {
+    "name": "Squeaky Toys",
+    "genre": "Dog sounds",
+    "categories": [
+      "app"
+    ],
+    "package": "com.dogapp.squeakytoy",
+    "keywords": "squeaky toys dog app friendly pets toys",
+    "description": "Turn your Android phone into a squeaky toy for a little supervised playtime with your dog.",
+    "guide": [
+      [
+        "Start quietly",
+        "Set the volume low before you play a sound."
+      ],
+      [
+        "Try a squeak",
+        "Keep your phone in your hand and watch how your dog reacts."
+      ],
+      [
+        "Take a break",
+        "Stop if the sound bothers your dog."
+      ]
+    ],
+    "faq": [
+      [
+        "Should I give the phone to my dog?",
+        "Keep the device in your hand and out of chewing range. The sound is the toy."
+      ]
+    ],
+    "screens": []
+  },
+  "doomsday-refuge-idle": {
+    "name": "Doomsday Refuge: Idle",
+    "genre": "Survival strategy",
+    "categories": [
+      "idle",
+      "strategy"
+    ],
+    "package": "com.doomsday.refuge.idle",
+    "keywords": "doomsday refuge idle post apocalyptic survival apocalypse shelter",
+    "description": "Build a refuge after the apocalypse and decide what your shelter needs to survive the next crisis.",
+    "guide": [
+      [
+        "Survey the refuge",
+        "Look at what your shelter has to work with."
+      ],
+      [
+        "Set priorities",
+        "Decide which part of the refuge needs attention first."
+      ],
+      [
+        "Prepare for trouble",
+        "Revisit your choices as conditions change."
+      ]
+    ],
+    "faq": [
+      [
+        "What am I building?",
+        "Your project is a shelter in a post-apocalyptic world, with an emphasis on idle survival management."
+      ]
+    ],
+    "screens": []
+  },
+  "code-bad-vibes-good": {
+    "name": "Code Bad, Vibes Good: Idle",
+    "genre": "Startup simulation",
+    "categories": [
+      "simulation",
+      "idle",
+      "strategy"
+    ],
+    "package": "com.codebad.vibesgood.idle",
+    "keywords": "code bad vibes good idle ai llm startup coding business",
+    "description": "Build a startup with AI and large language models in a tongue-in-cheek idle game about writing code.",
+    "guide": [
+      [
+        "Start small",
+        "Take on the first tasks in your new startup."
+      ],
+      [
+        "Use AI",
+        "Bring language models into your coding routine."
+      ],
+      [
+        "Grow the business",
+        "Choose how to turn that output into a larger operation."
+      ]
+    ],
+    "faq": [
+      [
+        "Do I need coding experience?",
+        "The focus is on running a simulated startup and making growth decisions."
+      ]
+    ],
+    "screens": []
+  },
+  "dust-and-glory-gladiators": {
+    "name": "Dust and Glory: Gladiators",
+    "genre": "Gladiator management",
+    "categories": [
+      "strategy",
+      "simulation",
+      "idle"
+    ],
+    "package": "com.dust.and.glory.gladiators",
+    "keywords": "dust and glory gladiators ludus management gladiator arena roman strategy",
+    "description": "Run a Roman gladiator school. Recruit fighters, scout rivals and train your champions for the arena.",
+    "guide": [
+      [
+        "Scout opponents",
+        "Study your next rival before deciding who should fight."
+      ],
+      [
+        "Prepare a roster",
+        "Recruit and train gladiators for different challenges."
+      ],
+      [
+        "Send them out",
+        "Choose between arena fights and missions for your fighters."
+      ]
+    ],
+    "faq": [
+      [
+        "What is a ludus?",
+        "A ludus is a gladiator school. You manage the school and train the fighters who represent it."
+      ]
+    ],
+    "screens": [
+      "Arena fight",
+      "Scouting rivals",
+      "Training",
+      "Recruitment",
+      "Missions"
+    ]
+  },
+  "spawn-the-aliens": {
+    "name": "Spawn the Aliens: Idle TD",
+    "genre": "Reverse tower defense",
+    "categories": [
+      "tower-defense",
+      "idle",
+      "strategy"
+    ],
+    "package": "com.spawnthealiens.idle.td",
+    "keywords": "spawn the aliens idle td reverse tower defense aliens clicker",
+    "description": "Send in the aliens and test the defenders with wave after wave of attackers in an idle strategy game.",
+    "guide": [
+      [
+        "Spawn aliens",
+        "Start an attacking wave."
+      ],
+      [
+        "Study the defense",
+        "Notice where the defenders stop your aliens."
+      ],
+      [
+        "Press the attack",
+        "Use the clicker controls to keep the waves coming."
+      ]
+    ],
+    "faq": [
+      [
+        "Do I build the towers?",
+        "You are on the attacking side. Your job is to get the aliens through the defense."
+      ]
+    ],
+    "screens": []
+  },
+  "paw-sprint-cat-game": {
+    "name": "PawSprint: Cat Game",
+    "genre": "Cat game",
+    "categories": [
+      "app"
+    ],
+    "package": "com.pawsprint.catgame",
+    "keywords": "pawsprint cat game cats paw sprint pet app",
+    "description": "Give your cat a screen-based game to explore with a curious paw while you supervise.",
+    "guide": [
+      [
+        "Set up safely",
+        "Place the device on a stable surface within easy reach."
+      ],
+      [
+        "Invite a paw",
+        "Let your cat approach the screen at its own pace."
+      ],
+      [
+        "Keep it brief",
+        "Put the device away when your cat loses interest."
+      ]
+    ],
+    "faq": [
+      [
+        "Who plays PawSprint?",
+        "It’s designed for cats, with a person nearby to supervise and protect the device."
+      ]
+    ],
+    "screens": []
+  },
+  "idle-disclosure-ufo-uap": {
+    "name": "Idle Disclosure: UFO and UAP",
+    "genre": "Idle operations",
+    "categories": [
+      "idle"
+    ],
+    "package": "com.idledisclosure.ufoanduap",
+    "keywords": "idle disclosure ufo uap aliens leak files intel operations",
+    "description": "Run a hidden intelligence network, gather information about UFOs and decide when to leak the files.",
+    "guide": [
+      [
+        "Gather intel",
+        "Start your first operation and watch the information come in."
+      ],
+      [
+        "Leak files",
+        "Use the files you have collected to reveal more of the story."
+      ],
+      [
+        "Expand the network",
+        "Keep operations running as your reach grows."
+      ]
+    ],
+    "faq": [
+      [
+        "What does UAP mean?",
+        "UAP stands for unidentified anomalous phenomena, the subject of your fictional intelligence work."
+      ]
+    ],
+    "screens": []
+  },
+  "loud-invasion": {
+    "name": "Loud Invasion",
+    "genre": "Idle tower defense",
+    "categories": [
+      "tower-defense",
+      "idle",
+      "strategy",
+      "arcade"
+    ],
+    "package": "com.loudinvasion.idle.td",
+    "keywords": "loud invasion tower defense humans aliens idle clicker",
+    "description": "Hold the frontier against an alien invasion. Send out drones and build up an arsenal between battles.",
+    "guide": [
+      [
+        "Meet the wave",
+        "Watch where the aliens put the most pressure on your defenses."
+      ],
+      [
+        "Send drones",
+        "Use drones to support the fight."
+      ],
+      [
+        "Build your arsenal",
+        "Choose upgrades and return to the frontier."
+      ]
+    ],
+    "faq": [
+      [
+        "What happens when I leave?",
+        "Loud Invasion includes offline progress that you can check when you return."
+      ]
+    ],
+    "screens": [
+      "Battle",
+      "Drones",
+      "Arsenal",
+      "Frontier",
+      "Offline earnings"
+    ]
+  },
+  "clicking-mars": {
+    "name": "Clicking Mars",
+    "genre": "Space clicker",
+    "categories": [
+      "idle"
+    ],
+    "package": "clicking.mars.idle.colony",
+    "keywords": "mars colony space gold",
+    "description": "Tap your ship to earn gold and grow a colony on Mars in this space-themed idle clicker.",
+    "guide": [
+      [
+        "Find your ship",
+        "Start at your landing site on Mars."
+      ],
+      [
+        "Earn gold",
+        "Tap the ship to build up your gold supply."
+      ],
+      [
+        "Grow the colony",
+        "Use your earnings to develop your outpost."
+      ]
+    ],
+    "faq": [
+      [
+        "How do I earn gold?",
+        "The ship is your starting point. Tap it to collect gold."
+      ]
+    ],
+    "screens": []
+  },
+  "destroy-earth-god-simulator": {
+    "name": "Destroy Earth: God Simulator",
+    "genre": "God simulator",
+    "categories": [
+      "simulation",
+      "idle"
+    ],
+    "package": "com.destroy.earth.god.simulator",
+    "keywords": "destroy earth god simulator planet clicker",
+    "description": "Put Earth in your hands and test your powers on the planet in this tap-based destruction simulator.",
+    "guide": [
+      [
+        "Start with Earth",
+        "Take a look at the planet before you intervene."
+      ],
+      [
+        "Use a power",
+        "Tap to unleash a destructive effect."
+      ],
+      [
+        "Experiment",
+        "Compare the effects of different powers."
+      ]
+    ],
+    "faq": [
+      [
+        "What is the goal?",
+        "Explore how much destruction you can cause with the powers available to you."
+      ]
+    ],
+    "screens": []
+  },
+  "dream-journal": {
+    "name": "Dream Journal (Lucid Dream)",
+    "genre": "Dream journal",
+    "categories": [
+      "app"
+    ],
+    "package": "com.diary.dream.lucid.dreamjournal",
+    "keywords": "dream journal lucid dream diary sleep",
+    "description": "Record dreams while the details are fresh, track moods and explore patterns in your sleep with a private journal on Android.",
+    "guide": [
+      [
+        "Write on waking",
+        "Capture a scene, a feeling or a phrase before it fades."
+      ],
+      [
+        "Add a mood",
+        "Record how the dream felt to give the entry more context."
+      ],
+      [
+        "Spot patterns",
+        "Revisit your journal and compare the statistics over time."
+      ]
+    ],
+    "faq": [
+      [
+        "Where are entries stored?",
+        "Entries are stored on your device. Exports and Android backups may keep additional copies. See the privacy policy for details."
+      ]
+    ],
+    "screens": [
+      "Journal",
+      "Writing an entry",
+      "Moods",
+      "Statistics",
+      "Guide"
+    ]
+  },
+  "glory-doesnt-pay-rent": {
+    "name": "Glory Doesn't Pay Rent",
+    "genre": "Shop management",
+    "categories": [
+      "simulation",
+      "strategy"
+    ],
+    "package": "com.glory.doesnt.pay.rent.npc.shop",
+    "keywords": "glory doesnt pay rent npc shop merchant",
+    "description": "Take a turn behind the counter of a fantasy shop where adventurers spend their hard-earned gold.",
+    "guide": [
+      [
+        "Open the shop",
+        "Take the shopkeeper’s side of the counter."
+      ],
+      [
+        "Meet adventurers",
+        "Pay attention to what passing heroes need."
+      ],
+      [
+        "Mind the rent",
+        "Keep an eye on your earnings as you manage the business."
+      ]
+    ],
+    "faq": [
+      [
+        "Am I playing as the hero?",
+        "You run the shop that serves the heroes, taking the role of a fantasy merchant."
+      ]
+    ],
+    "screens": []
+  },
+  "image-color-pouring": {
+    "name": "Image Color Pouring",
+    "genre": "Color puzzle",
+    "categories": [
+      "puzzle"
+    ],
+    "package": "com.aeoliancodelab.imagecolourpouring",
+    "keywords": "image colour pouring color sorting puzzle",
+    "description": "Turn glasses of color into pixel art. Sort the layers, paint each picture and bring your sticker world to life.",
+    "guide": [
+      [
+        "Find the next color",
+        "Check the color swatch above the picture. Tap a glass with that color on top."
+      ],
+      [
+        "Sort the layers",
+        "If the color is buried, pour the layers above it into a spare glass."
+      ],
+      [
+        "Paint the picture",
+        "Tap the picture to pour. Finish every color to earn a sticker for your collection."
+      ]
+    ],
+    "faq": [
+      [
+        "Can I play the daily puzzle offline?",
+        "Yes. You get a new offline puzzle each day. Collect seven stamps to unlock a lantern set for your world."
+      ],
+      [
+        "What if I get stuck?",
+        "Tap the lightbulb for a hint. If no solution remains, undo a move and try another pour."
+      ],
+      [
+        "How do I unlock the sticker world?",
+        "Paint the koi and choose Visit World to meet the tabby, fox and koi."
+      ]
+    ],
+    "screens": [
+      "Pour colors to paint a cat",
+      "Unlock a glass by painting the owl",
+      "Fox and bunny duet",
+      "Sticker album",
+      "Mossy Meadow"
+    ]
+  },
+  "island-to-stars": {
+    "name": "Island to Stars",
+    "genre": "City builder",
+    "categories": [
+      "strategy",
+      "simulation"
+    ],
+    "package": "com.island.to.stars.citybuilder2d",
+    "keywords": "island to stars city builder space",
+    "description": "Build a city on a small island and set your sights on the stars in this Android city builder.",
+    "guide": [
+      [
+        "Study the island",
+        "Look at the space available for your settlement."
+      ],
+      [
+        "Plan the city",
+        "Choose where to build as the town grows."
+      ],
+      [
+        "Look ahead",
+        "Consider how your next expansion fits your longer journey to the stars."
+      ]
+    ],
+    "faq": [
+      [
+        "Where does the city start?",
+        "You begin on an island with a limited area to build on."
+      ]
+    ],
+    "screens": []
+  },
+  "last-clean-sock": {
+    "name": "Last Clean Sock: Tower Defense",
+    "genre": "Tower defense",
+    "categories": [
+      "tower-defense",
+      "strategy"
+    ],
+    "package": "com.last.clean.sock.tower.defense",
+    "keywords": "last clean sock tower defense td laundry",
+    "description": "Keep the last clean sock out of trouble. Plan a defense around the one piece of laundry worth protecting.",
+    "guide": [
+      [
+        "Find the sock",
+        "Identify what needs protecting and where threats come from."
+      ],
+      [
+        "Set up towers",
+        "Cover the approach to your last clean sock."
+      ],
+      [
+        "Close the gaps",
+        "Watch for anything that gets through and rethink your defense."
+      ]
+    ],
+    "faq": [
+      [
+        "What am I defending?",
+        "Your last clean sock is the target in this laundry-themed tower defense game."
+      ]
+    ],
+    "screens": []
+  },
+  "rug-restore-cleaning-tycoon": {
+    "name": "Rug Restore: Cleaning Tycoon",
+    "genre": "Cleaning tycoon",
+    "categories": [
+      "simulation",
+      "strategy"
+    ],
+    "package": "com.rug.restore.cleaning.tycoon",
+    "keywords": "rug restore cleaning tycoon carpet business",
+    "description": "Scrub away the dirt to uncover colorful patterns and grow a rug cleaning business one job at a time.",
+    "guide": [
+      [
+        "Inspect the rug",
+        "Find the patches where dirt hides the pattern."
+      ],
+      [
+        "Clean it up",
+        "Work across the rug to uncover the design."
+      ],
+      [
+        "Take another job",
+        "Keep restoring rugs to grow the business."
+      ]
+    ],
+    "faq": [
+      [
+        "What does the tycoon element add?",
+        "Each cleaning job is part of managing a growing rug restoration business."
+      ]
+    ],
+    "screens": []
+  },
+  "scrapyard-hero-roguelike": {
+    "name": "Scrapyard Hero: Roguelike",
+    "genre": "Action roguelike",
+    "categories": [
+      "roguelike",
+      "arcade"
+    ],
+    "package": "com.scrapyard.hero.roguelike",
+    "keywords": "scrapyard hero roguelike wasteland survival",
+    "description": "Fight your way through a hostile scrapyard and see how far you can survive on each trip into the wasteland.",
+    "guide": [
+      [
+        "Enter the wasteland",
+        "Take a moment to read the threats around you."
+      ],
+      [
+        "Fight through",
+        "Adjust your approach to the enemies you encounter."
+      ],
+      [
+        "Try another run",
+        "Use what stopped you last time to plan another attempt."
+      ]
+    ],
+    "faq": [
+      [
+        "What kind of game is Scrapyard Hero?",
+        "It’s a combat-focused roguelike set in a wasteland. Each attempt gives you another chance to push further."
+      ]
+    ],
+    "screens": []
+  },
+  "zombie-base": {
+    "name": "Zombie Base",
+    "genre": "Tower defense",
+    "categories": [
+      "tower-defense",
+      "strategy"
+    ],
+    "package": "com.zombie.base.tower.defence.idle.offline",
+    "keywords": "zombie base tower defense td strategy undead base defense featured",
+    "description": "Hold the gate against the undead. Train heroes, grow your base and face the golem in a fight for survival.",
+    "guide": [
+      [
+        "Hold the gate",
+        "Watch where the zombie horde pushes hardest."
+      ],
+      [
+        "Draft for survival",
+        "Pick options that help your defenders hold out against the next wave."
+      ],
+      [
+        "Train your heroes",
+        "Build up the base and get your fighters ready for the golem."
+      ]
+    ],
+    "faq": [
+      [
+        "Which side do I play?",
+        "You defend the base against zombies. To switch sides and lead a horde, try You Are Zombies."
+      ]
+    ],
+    "screens": [
+      "Hold back the horde",
+      "Face the golem",
+      "Hold the gate",
+      "Survival draft",
+      "Grow the base"
+    ],
+    "fullName": "Zombie Base: Tower Defense TD"
+  },
+  "duck-the-brave-duck": {
+    "name": "Duck The Brave Duck",
+    "genre": "Endless runner",
+    "categories": [
+      "arcade"
+    ],
+    "package": "com.duck.the.brave.duck.platformer.run",
+    "keywords": "duck the brave duck game adventure casual",
+    "description": "Guide a brave little duck past obstacles and collect stars in an endless running adventure.",
+    "guide": [
+      [
+        "Get moving",
+        "Watch the path ahead of your duck."
+      ],
+      [
+        "Time a jump",
+        "Clear the next obstacle as it approaches."
+      ],
+      [
+        "Collect stars",
+        "Follow the stars and see how far you can run."
+      ]
+    ],
+    "faq": [
+      [
+        "Does the course have a finish line?",
+        "The game is an endless runner. The challenge is to keep going for as long as you can."
+      ]
+    ],
+    "screens": []
+  },
+  "worship-and-wrath": {
+    "name": "Worship and Wrath",
+    "genre": "God simulator",
+    "categories": [
+      "simulation"
+    ],
+    "package": null,
+    "keywords": "god powers",
+    "description": "Experiment with divine powers and see what a single tap can set in motion in Worship and Wrath.",
+    "guide": [
+      [
+        "Explore your powers",
+        "Look at the powers available to you."
+      ],
+      [
+        "Intervene",
+        "Tap to use a power and watch the result."
+      ],
+      [
+        "Try another",
+        "Compare the effects of your choices."
+      ]
+    ],
+    "faq": [
+      [
+        "What genre is Worship and Wrath?",
+        "It’s a god simulator centered on using powers through taps."
+      ]
+    ],
+    "screens": [],
+    "listed": false
+  }
+}

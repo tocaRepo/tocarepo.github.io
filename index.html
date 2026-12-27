@@ -1,1754 +1,516 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Aeolian codelab | Indie Mobile Games</title>
-<meta content="Explore Aeolian codelab's complete catalogue of indie mobile games: idle clickers, roguelikes, tower defense twists, puzzle games, trivia apps, and experimental worlds." name="description"/>
-<meta content="Aeolian codelab, indie games, mobile games, Android games, idle clicker, roguelike, puzzle games, tower defense, game studio" name="keywords"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://tocarepo.github.io/" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="Aeolian codelab | Indie Mobile Games" property="og:title"/>
-<meta content="A polished hub for every Aeolian codelab game and app landing page." property="og:description"/>
-<meta content="https://tocarepo.github.io/" property="og:url"/>
-<meta content="Aeolian codelab" property="og:site_name"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Aeolian codelab | Indie Mobile Games" name="twitter:title"/>
-<meta content="Idle clickers, roguelikes, puzzle games, trivia apps, tower defense twists, and more from Aeolian codelab." name="twitter:description"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M15 42 30 12h4l15 30h-8l-3-7H26l-3 7h-8Zm14-14h6l-3-8-3 8Z' fill='%238b5cf6'/%3E%3Ccircle cx='48' cy='17' r='5' fill='%2322d3ee'/%3E%3C/svg%3E" rel="icon"/>
-<style>
-    :root {
-      color-scheme: dark;
-      --bg: #060812;
-      --bg-soft: #0c1020;
-      --card: rgba(255, 255, 255, 0.075);
-      --card-strong: rgba(255, 255, 255, 0.12);
-      --text: #f7fbff;
-      --muted: #a9b4c9;
-      --muted-strong: #d6def1;
-      --line: rgba(255, 255, 255, 0.14);
-      --primary: #8b5cf6;
-      --secondary: #22d3ee;
-      --accent: #f59e0b;
-      --success: #34d399;
-      --danger: #fb7185;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      min-width: 320px;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 8% 8%, rgba(139, 92, 246, 0.32), transparent 32rem),
-        radial-gradient(circle at 92% 10%, rgba(34, 211, 238, 0.22), transparent 30rem),
-        radial-gradient(circle at 45% 78%, rgba(245, 158, 11, 0.14), transparent 26rem),
-        linear-gradient(180deg, #060812 0%, #090b14 52%, #05060a 100%);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: linear-gradient(to bottom, black, transparent 80%);
-      opacity: 0.45;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    .site-shell {
-      position: relative;
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 16px;
-      z-index: 20;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: var(--text);
-      color: var(--bg);
-      font-weight: 800;
-      transition: top 0.2s ease;
-    }
-
-    .skip-link:focus { top: 12px; }
-
-    .nav {
-      position: sticky;
-      top: 12px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 12px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(6, 8, 18, 0.72);
-      backdrop-filter: blur(22px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-width: max-content;
-      padding-left: 4px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background:
-        linear-gradient(135deg, rgba(139, 92, 246, 0.95), rgba(34, 211, 238, 0.88)),
-        #141a31;
-      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.32);
-      color: white;
-      font-size: 0.78rem;
-      letter-spacing: -0.04em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      padding: 10px 13px;
-      border-radius: 999px;
-      color: var(--muted-strong);
-      font-size: 0.92rem;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-      align-items: center;
-      gap: clamp(28px, 5vw, 68px);
-      min-height: calc(100svh - 92px);
-      padding: clamp(56px, 8vw, 112px) 0 64px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      width: max-content;
-      max-width: 100%;
-      padding: 8px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--muted-strong);
-      font-size: 0.88rem;
-      font-weight: 750;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .pulse {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.12);
-    }
-
-    .hero h1 {
-      margin: 18px 0 0;
-      max-width: 900px;
-      font-size: clamp(3.2rem, 8vw, 6.85rem);
-      line-height: 0.9;
-      letter-spacing: -0.085em;
-    }
-
-    .hero h1 span {
-      display: block;
-      background: linear-gradient(120deg, #ffffff 0%, #cbd5ff 38%, #67e8f9 76%, #fde68a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-copy {
-      max-width: 680px;
-      margin: 24px 0 0;
-      color: var(--muted-strong);
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 13px 18px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-weight: 850;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .button.primary {
-      border-color: rgba(139, 92, 246, 0.55);
-      background: linear-gradient(135deg, #8b5cf6, #2563eb 52%, #0891b2);
-      box-shadow: 0 18px 42px rgba(37, 99, 235, 0.3);
-    }
-
-    .button:hover,
-    .button:focus-visible {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.3);
-      background-color: rgba(255, 255, 255, 0.12);
-      outline: none;
-    }
-
-    .button.primary:hover,
-    .button.primary:focus-visible {
-      box-shadow: 0 22px 58px rgba(37, 99, 235, 0.42);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 34px;
-      max-width: 680px;
-    }
-
-    .stat {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: clamp(1.45rem, 3vw, 2.1rem);
-      letter-spacing: -0.05em;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .hero-panel {
-      position: relative;
-      min-height: 540px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045)),
-        rgba(255, 255, 255, 0.05);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .hero-panel::before,
-    .hero-panel::after {
-      content: "";
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(4px);
-      opacity: 0.75;
-    }
-
-    .hero-panel::before {
-      width: 260px;
-      height: 260px;
-      right: -74px;
-      top: -64px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.36), transparent 65%);
-    }
-
-    .hero-panel::after {
-      width: 280px;
-      height: 280px;
-      left: -92px;
-      bottom: -80px;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.42), transparent 65%);
-    }
-
-    .logo-orbit {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .orbit-logo {
-      position: absolute;
-      width: clamp(64px, 7.4vw, 96px);
-      aspect-ratio: 1;
-      padding: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      background: rgba(5, 7, 15, 0.42);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(14px);
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .orbit-logo img {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      object-fit: cover;
-    }
-
-    .orbit-logo:nth-child(1) { top: 9%; left: 11%; animation-delay: -0.5s; }
-    .orbit-logo:nth-child(2) { top: 6%; right: 16%; animation-delay: -2s; }
-    .orbit-logo:nth-child(3) { top: 33%; right: 5%; animation-delay: -4s; }
-    .orbit-logo:nth-child(4) { bottom: 9%; right: 18%; animation-delay: -1s; }
-    .orbit-logo:nth-child(5) { bottom: 13%; left: 13%; animation-delay: -3.2s; }
-    .orbit-logo:nth-child(6) { top: 38%; left: 4%; animation-delay: -5.2s; }
-
-    .spotlight-card {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      z-index: 2;
-      width: min(78%, 360px);
-      transform: translate(-50%, -50%);
-      padding: 22px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 28px;
-      background: rgba(8, 12, 28, 0.82);
-      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(22px);
-    }
-
-    .spotlight-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .spotlight-top img {
-      width: 76px;
-      height: 76px;
-      border-radius: 22px;
-      object-fit: cover;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
-    }
-
-    .spotlight-card h2 {
-      margin: 0;
-      font-size: 1.3rem;
-      letter-spacing: -0.04em;
-    }
-
-    .spotlight-card p {
-      margin: 12px 0 0;
-      color: var(--muted-strong);
-      line-height: 1.55;
-    }
-
-    .mini-tags {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--muted-strong);
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      50% { transform: translate3d(0, -14px, 0) rotate(2deg); }
-    }
-
-    section {
-      padding: 72px 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-
-    .section-kicker {
-      margin: 0 0 10px;
-      color: var(--secondary);
-      font-size: 0.82rem;
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin: 0;
-      max-width: 760px;
-      font-size: clamp(2rem, 4vw, 3.6rem);
-      line-height: 0.98;
-      letter-spacing: -0.07em;
-    }
-
-    .section-copy {
-      max-width: 460px;
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .featured-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.8fr;
-      gap: 16px;
-    }
-
-    .feature-card {
-      position: relative;
-      min-height: 330px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background: rgba(255, 255, 255, 0.06);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.26);
-      isolation: isolate;
-      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
-    }
-
-    .feature-card:hover,
-    .feature-card:focus-visible {
-      transform: translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.09);
-      outline: none;
-    }
-
-    .feature-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 20% 12%, var(--glow, rgba(139, 92, 246, 0.4)), transparent 42%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.35));
-    }
-
-    .feature-card::after {
-      content: "";
-      position: absolute;
-      inset: auto -20% -45% -20%;
-      z-index: -1;
-      height: 68%;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
-    }
-
-    .feature-art {
-      position: absolute;
-      top: 26px;
-      right: 24px;
-      width: min(42%, 168px);
-      aspect-ratio: 1;
-      border-radius: 34px;
-      object-fit: cover;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
-      transform: rotate(4deg);
-    }
-
-    .feature-card:first-child .feature-art {
-      width: min(48%, 210px);
-    }
-
-    .feature-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature-card h3 {
-      margin: 12px 0 8px;
-      max-width: 420px;
-      font-size: clamp(1.35rem, 2.6vw, 2.2rem);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .feature-card p {
-      max-width: 430px;
-      margin: 0;
-      color: var(--muted-strong);
-      line-height: 1.58;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(220px, 1fr) auto;
-      gap: 14px;
-      align-items: center;
-      margin: 26px 0 22px;
-    }
-
-    .search-box {
-      position: relative;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      width: 20px;
-      height: 20px;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-box input {
-      width: 100%;
-      height: 54px;
-      padding: 0 16px 0 48px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      outline: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-box input:focus {
-      border-color: rgba(34, 211, 238, 0.55);
-      background: rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .filter-button {
-      min-height: 42px;
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--muted-strong);
-      cursor: pointer;
-      font-weight: 850;
-      font-size: 0.88rem;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .filter-button:hover,
-    .filter-button:focus-visible,
-    .filter-button.active {
-      transform: translateY(-1px);
-      border-color: rgba(34, 211, 238, 0.42);
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--text);
-      outline: none;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .game-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 100%;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background:
-        radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.1), transparent 32%),
-        rgba(255, 255, 255, 0.066);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-      overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-
-    .game-card:hover,
-    .game-card:focus-within {
-      transform: translateY(-5px);
-      border-color: rgba(255, 255, 255, 0.28);
-      background-color: rgba(255, 255, 255, 0.095);
-    }
-
-    .game-head {
-      display: flex;
-      gap: 13px;
-      align-items: center;
-    }
-
-    .game-logo,
-    .game-fallback {
-      flex: 0 0 auto;
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-    }
-
-    .game-logo {
-      object-fit: cover;
-    }
-
-    .game-fallback {
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.85), rgba(34, 211, 238, 0.75));
-      font-size: 1.7rem;
-    }
-
-    .game-card h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.1;
-      letter-spacing: -0.035em;
-    }
-
-    .game-card p {
-      margin: 13px 0 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.93rem;
-    }
-
-    .game-tags {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .game-tags .tag {
-      padding: 6px 8px;
-      font-size: 0.7rem;
-    }
-
-    .card-actions {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: auto;
-      padding-top: 18px;
-    }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.075);
-      color: var(--muted-strong);
-      font-size: 0.82rem;
-      font-weight: 850;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .card-link.main {
-      background: rgba(139, 92, 246, 0.18);
-      border-color: rgba(139, 92, 246, 0.28);
-      color: var(--text);
-    }
-
-    .card-link:hover,
-    .card-link:focus-visible {
-      border-color: rgba(34, 211, 238, 0.45);
-      background: rgba(34, 211, 238, 0.13);
-      color: var(--text);
-      outline: none;
-    }
-
-
-
-    .store-cta {
-      display: inline-flex;
-      width: fit-content;
-      margin-top: 14px;
-      padding: 8px 11px;
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.13);
-      color: #d7fff0;
-      font-size: 0.78rem;
-      font-weight: 900;
-    }
-
-    .spotlight-store {
-      margin-top: 18px;
-      width: fit-content;
-    }
-
-    .no-results {
-      display: none;
-      margin-top: 16px;
-      padding: 18px;
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius-md);
-      color: var(--muted-strong);
-      text-align: center;
-    }
-
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .studio-card,
-    .principle-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background: rgba(255, 255, 255, 0.064);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
-    }
-
-    .studio-card {
-      padding: clamp(22px, 4vw, 34px);
-    }
-
-    .studio-card h2 {
-      margin: 0;
-      font-size: clamp(1.9rem, 4vw, 3.1rem);
-      line-height: 1;
-      letter-spacing: -0.065em;
-    }
-
-    .studio-card p {
-      margin: 18px 0 0;
-      color: var(--muted-strong);
-      line-height: 1.7;
-    }
-
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .principle-card {
-      padding: 22px;
-    }
-
-    .principle-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.1);
-      font-size: 1.28rem;
-    }
-
-    .principle-card h3 {
-      margin: 0;
-      font-size: 1.06rem;
-      letter-spacing: -0.03em;
-    }
-
-    .principle-card p {
-      margin: 9px 0 0;
-      color: var(--muted);
-      line-height: 1.58;
-      font-size: 0.93rem;
-    }
-
-    .footer {
-      padding: 34px 0 56px;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      color: var(--muted-strong);
-      font-weight: 750;
-    }
-
-    .footer-links a:hover,
-    .footer-links a:focus-visible {
-      color: var(--text);
-      outline: none;
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 1040px) {
-      .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-
-      .hero-panel {
-        min-height: 500px;
-      }
-
-      .featured-grid,
-      .studio-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .games-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 780px) {
-      .site-shell { width: min(100% - 24px, var(--max)); }
-
-      .nav {
-        align-items: flex-start;
-        border-radius: 24px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding-top: 48px;
-      }
-
-      .hero h1 {
-        font-size: clamp(3rem, 15vw, 4.6rem);
-      }
-
-      .hero-stats,
-      .toolbar,
-      .principles {
-        grid-template-columns: 1fr;
-      }
-
-      .filters {
-        justify-content: flex-start;
-      }
-
-      .games-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .section-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .hero-panel {
-        min-height: 430px;
-      }
-
-      .spotlight-card {
-        width: calc(100% - 32px);
-      }
-
-      .orbit-logo {
-        width: 64px;
-        border-radius: 20px;
-      }
-
-      .games-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .game-card {
-        padding: 15px;
-      }
-
-      .featured-grid {
-        gap: 12px;
-      }
-
-      .feature-card {
-        min-height: 290px;
-      }
-
-      .feature-art {
-        width: 122px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-  </style>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Aeolian codelab",
-    "url": "https://tocarepo.github.io/",
-    "description": "Indie mobile games and experimental apps by Aeolian codelab.",
-    "sameAs": ["https://tocarepo.github.io/"]
-  }
-  </script>
-<script type="application/ld+json">
-  {
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indie Android Games &amp; Apps | Aeolian codelab</title>
+<meta name="description" content="Explore indie Android games and apps from Aeolian codelab. Find tower defense games, idle clickers, roguelikes and color puzzles on Google Play.">
+<link rel="canonical" href="https://aeoliancodelab.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aeolian codelab">
+<meta property="og:url" content="https://aeoliancodelab.uk/">
+<meta property="og:title" content="Indie Android Games &amp; Apps | Aeolian codelab">
+<meta property="og:description" content="Explore indie Android games and apps from Aeolian codelab. Find tower defense games, idle clickers, roguelikes and color puzzles on Google Play.">
+<meta property="og:image" content="https://aeoliancodelab.uk/assets/share/studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Indie Android Games &amp; Apps | Aeolian codelab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indie Android Games &amp; Apps | Aeolian codelab">
+<meta name="twitter:description" content="Explore indie Android games and apps from Aeolian codelab. Find tower defense games, idle clickers, roguelikes and color puzzles on Google Play.">
+<meta name="twitter:image" content="https://aeoliancodelab.uk/assets/share/studio.jpg">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/sky-small.webp" media="(max-width:850px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/sky.webp" media="(min-width:851px)" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Aeolian codelab games",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "You Are Zombies",
-      "url": "https://play.google.com/store/apps/details?id=com.youarethezombies.reverse.towerdefense"
+      "@type": "Organization",
+      "@id": "https://aeoliancodelab.uk/#studio",
+      "name": "Aeolian codelab",
+      "url": "https://aeoliancodelab.uk/",
+      "logo": "https://aeoliancodelab.uk/assets/mark.svg"
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Break The Forest",
-      "url": "https://play.google.com/store/apps/details?id=com.breaktheforest.cardroguelike"
+      "@type": "WebSite",
+      "name": "Aeolian codelab",
+      "url": "https://aeoliancodelab.uk/",
+      "publisher": {
+        "@id": "https://aeoliancodelab.uk/#studio"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Hexconomy",
-      "url": "https://play.google.com/store/apps/details?id=com.hexconomy.cardstrategyboardgame"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "ObjectRogue",
-      "url": "https://play.google.com/store/apps/details?id=com.objectrogue.play.as.anything"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "name": "Monster Admin: Idle Clicker",
-      "url": "https://play.google.com/store/apps/details?id=monster.admin.idle.clicker"
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "name": "Tiny Order: Idle Clicker",
-      "url": "https://play.google.com/store/apps/details?id=com.tinyorder.idle.cult.clicker"
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "name": "The Stone: Zombie Idle Clicker",
-      "url": "https://play.google.com/store/apps/details?id=com.thestone.zombieidleclicker"
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "name": "Midnight Mug Cafe - Idle Co.",
-      "url": "https://play.google.com/store/apps/details?id=com.midnightmug.cafe.idle.cliker"
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "name": "Illuminati Conspiracy Idle Clicker",
-      "url": "https://play.google.com/store/apps/details?id=com.nwo.order.world.illuminaticonspiracy"
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
-      "name": "Sorty - Liquid Puzzle Game",
-      "url": "https://play.google.com/store/apps/details?id=com.sorty.liquid.puzzle.sort"
-    },
-    {
-      "@type": "ListItem",
-      "position": 11,
-      "name": "Trend Swipe",
-      "url": "https://play.google.com/store/apps/details?id=com.trend.swipe.color.matching.game"
-    },
-    {
-      "@type": "ListItem",
-      "position": 12,
-      "name": "72 Days",
-      "url": "https://play.google.com/store/apps/details?id=com.seventytwo.days.illuminaty.conspiracy"
-    },
-    {
-      "@type": "ListItem",
-      "position": 13,
-      "name": "Bingo",
-      "url": "https://play.google.com/store/apps/details?id=com.estrazione.bingo.christmas.natale.tombola.bingo"
-    },
-    {
-      "@type": "ListItem",
-      "position": 14,
-      "name": "Ghigliottina",
-      "url": "https://play.google.com/store/apps/details?id=com.calendapp.ghigliottina.eredita"
-    },
-    {
-      "@type": "ListItem",
-      "position": 15,
-      "name": "Indovinelli",
-      "url": "https://play.google.com/store/apps/details?id=com.parole.indovinelli"
-    },
-    {
-      "@type": "ListItem",
-      "position": 16,
-      "name": "Barzellette Tristi e Freddure",
-      "url": "https://play.google.com/store/apps/details?id=it.parole.freddure.barzellette"
-    },
-    {
-      "@type": "ListItem",
-      "position": 17,
-      "name": "Squeaky Toys",
-      "url": "https://play.google.com/store/apps/details?id=com.dogapp.squeakytoy"
-    },
-    {
-      "@type": "ListItem",
-      "position": 18,
-      "name": "Doomsday Refuge: Idle",
-      "url": "https://play.google.com/store/apps/details?id=com.doomsday.refuge.idle"
-    },
-    {
-      "@type": "ListItem",
-      "position": 19,
-      "name": "Code bad, Vibes Good: Idle",
-      "url": "https://play.google.com/store/apps/details?id=com.codebad.vibesgood.idle"
-    },
-    {
-      "@type": "ListItem",
-      "position": 20,
-      "name": "Dust and Glory: Gladiators",
-      "url": "https://play.google.com/store/apps/details?id=com.dust.and.glory.gladiators"
-    },
-    {
-      "@type": "ListItem",
-      "position": 21,
-      "name": "Spawn the Aliens: Idle TD",
-      "url": "https://play.google.com/store/apps/details?id=com.spawnthealiens.idle.td"
-    },
-    {
-      "@type": "ListItem",
-      "position": 22,
-      "name": "PawSprint: Cat Game",
-      "url": "https://play.google.com/store/apps/details?id=com.pawsprint.catgame"
-    },
-    {
-      "@type": "ListItem",
-      "position": 23,
-      "name": "Idle Disclosure: Ufo And UAP",
-      "url": "https://play.google.com/store/apps/details?id=com.idledisclosure.ufoanduap"
-    },
-    {
-      "@type": "ListItem",
-      "position": 24,
-      "name": "Loud Invasion",
-      "url": "https://play.google.com/store/apps/details?id=com.loudinvasion.idle.td"
-    },
-    {
-      "@type": "ListItem",
-      "position": 25,
-      "name": "Clicking Mars",
-      "url": "https://play.google.com/store/apps/details?id=clicking.mars.idle.colony"
-    },
-    {
-      "@type": "ListItem",
-      "position": 26,
-      "name": "Destroy Earth: God Simulator",
-      "url": "https://play.google.com/store/apps/details?id=com.destroy.earth.god.simulator"
-    },
-    {
-      "@type": "ListItem",
-      "position": 27,
-      "name": "Dream Journal (Lucid Dream)",
-      "url": "https://play.google.com/store/apps/details?id=com.diary.dream.lucid.dreamjournal"
-    },
-    {
-      "@type": "ListItem",
-      "position": 28,
-      "name": "Glory Doesn't Pay Rent",
-      "url": "https://play.google.com/store/apps/details?id=com.glory.doesnt.pay.rent.npc.shop"
-    },
-    {
-      "@type": "ListItem",
-      "position": 29,
-      "name": "Image Color Pouring",
-      "url": "https://play.google.com/store/apps/details?id=com.aeoliancodelab.imagecolourpouring"
-    },
-    {
-      "@type": "ListItem",
-      "position": 30,
-      "name": "Island to Stars",
-      "url": "https://play.google.com/store/apps/details?id=com.island.to.stars.citybuilder2d"
-    },
-    {
-      "@type": "ListItem",
-      "position": 31,
-      "name": "Last Clean Sock: Tower Defense",
-      "url": "https://play.google.com/store/apps/details?id=com.last.clean.sock.tower.defense"
-    },
-    {
-      "@type": "ListItem",
-      "position": 32,
-      "name": "Rug Restore: Cleaning Tycoon",
-      "url": "https://play.google.com/store/apps/details?id=com.rug.restore.cleaning.tycoon"
-    },
-    {
-      "@type": "ListItem",
-      "position": 33,
-      "name": "Scrapyard Hero: Roguelike",
-      "url": "https://play.google.com/store/apps/details?id=com.scrapyard.hero.roguelike"
-    },
-    {
-      "@type": "ListItem",
-      "position": 34,
-      "name": "Zombie Base: Tower Defense TD",
-      "url": "https://play.google.com/store/apps/details?id=com.zombie.base.tower.defence.idle.offline"
-    },
-    {
-      "@type": "ListItem",
-      "position": 35,
-      "name": "Duck The Brave Duck",
-      "url": "https://play.google.com/store/apps/details?id=com.duck.the.brave.duck.platformer.run"
+      "@type": "ItemList",
+      "numberOfItems": 35,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "You Are Zombies",
+          "url": "https://aeoliancodelab.uk/you-are-the-zombies/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Break The Forest",
+          "url": "https://aeoliancodelab.uk/break-the-forest-roguelike/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hexconomy",
+          "url": "https://aeoliancodelab.uk/hexconomy/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "ObjectRogue",
+          "url": "https://aeoliancodelab.uk/objectrogue/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Monster Admin: Idle Clicker",
+          "url": "https://aeoliancodelab.uk/monster-admin/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Tiny Order: Idle Clicker",
+          "url": "https://aeoliancodelab.uk/tiny-order-idle-clicker/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "The Stone: Zombie Idle Clicker",
+          "url": "https://aeoliancodelab.uk/the-stone-zombie-idle-clicker/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Midnight Mug Cafe",
+          "url": "https://aeoliancodelab.uk/midnight-mug-cafe-idle-clicker/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Illuminati Clicker",
+          "url": "https://aeoliancodelab.uk/illuminati-conspiracy-idle-clicker/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Sorty - Liquid Puzzle Game",
+          "url": "https://aeoliancodelab.uk/sorty-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "Trend Swipe",
+          "url": "https://aeoliancodelab.uk/trend-swipe/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "72 Days",
+          "url": "https://aeoliancodelab.uk/72-days/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "Bingo",
+          "url": "https://aeoliancodelab.uk/bingo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "Ghigliottina",
+          "url": "https://aeoliancodelab.uk/ghigliottina/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "Indovinelli",
+          "url": "https://aeoliancodelab.uk/indovinelli-android/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "Barzellette Tristi e Freddure",
+          "url": "https://aeoliancodelab.uk/barzellette-tristi-e-freddure-android/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "Squeaky Toys",
+          "url": "https://aeoliancodelab.uk/squeaky-toys/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "Doomsday Refuge: Idle",
+          "url": "https://aeoliancodelab.uk/doomsday-refuge-idle/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "Code Bad, Vibes Good: Idle",
+          "url": "https://aeoliancodelab.uk/code-bad-vibes-good/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "Dust and Glory: Gladiators",
+          "url": "https://aeoliancodelab.uk/dust-and-glory-gladiators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "Spawn the Aliens: Idle TD",
+          "url": "https://aeoliancodelab.uk/spawn-the-aliens/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "name": "PawSprint: Cat Game",
+          "url": "https://aeoliancodelab.uk/paw-sprint-cat-game/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "name": "Idle Disclosure: UFO and UAP",
+          "url": "https://aeoliancodelab.uk/idle-disclosure-ufo-uap/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "name": "Loud Invasion",
+          "url": "https://aeoliancodelab.uk/loud-invasion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "name": "Clicking Mars",
+          "url": "https://aeoliancodelab.uk/clicking-mars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "name": "Destroy Earth: God Simulator",
+          "url": "https://aeoliancodelab.uk/destroy-earth-god-simulator/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "Dream Journal (Lucid Dream)",
+          "url": "https://aeoliancodelab.uk/dream-journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "Glory Doesn't Pay Rent",
+          "url": "https://aeoliancodelab.uk/glory-doesnt-pay-rent/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "name": "Image Color Pouring",
+          "url": "https://aeoliancodelab.uk/image-color-pouring/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "name": "Island to Stars",
+          "url": "https://aeoliancodelab.uk/island-to-stars/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 31,
+          "name": "Last Clean Sock: Tower Defense",
+          "url": "https://aeoliancodelab.uk/last-clean-sock/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 32,
+          "name": "Rug Restore: Cleaning Tycoon",
+          "url": "https://aeoliancodelab.uk/rug-restore-cleaning-tycoon/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 33,
+          "name": "Scrapyard Hero: Roguelike",
+          "url": "https://aeoliancodelab.uk/scrapyard-hero-roguelike/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 34,
+          "name": "Zombie Base",
+          "url": "https://aeoliancodelab.uk/zombie-base/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 35,
+          "name": "Duck The Brave Duck",
+          "url": "https://aeoliancodelab.uk/duck-the-brave-duck/"
+        }
+      ]
     }
   ]
-}
-  </script>
+}</script>
 </head>
 <body>
-<a class="skip-link" href="#games">Skip to games</a>
-<header aria-label="Primary navigation" class="site-shell nav">
-<a aria-label="Aeolian codelab home" class="brand" href="#top">
-<span aria-hidden="true" class="brand-mark">AC</span>
-<span>Aeolian codelab</span>
-</a>
-<nav aria-label="Page sections" class="nav-links">
-<a href="#featured">Featured</a>
-<a href="#games">Games</a>
-<a href="#studio">Studio</a>
-</nav>
-</header>
-<main id="top">
-<section aria-labelledby="hero-title" class="site-shell hero">
-<div>
-<div class="eyebrow"><span aria-hidden="true" class="pulse"></span> Indie mobile games, odd ideas, tiny worlds</div>
-<h1 id="hero-title">Aeolian <span>codelab</span></h1>
-<p class="hero-copy">A complete Play Store launchpad for every Aeolian codelab game and app: roguelike deck builders, idle clickers, puzzle games, reverse tower defense, trivia, party games, and playful experiments.</p>
-<div aria-label="Landing page actions" class="hero-actions">
-<a class="button primary" href="#games">Browse all games <span aria-hidden="true">↓</span></a>
-<a class="button" href="#featured">See featured picks <span aria-hidden="true">✦</span></a>
-</div>
-<div aria-label="Studio catalogue stats" class="hero-stats">
-<div class="stat"><strong>35</strong><span>games &amp; apps</span></div>
-<div class="stat"><strong>7</strong><span>play styles</span></div>
-<div class="stat"><strong>100%</strong><span>mobile-first spirit</span></div>
-</div>
-</div>
-<aside aria-label="Aeolian codelab game artwork collage" class="hero-panel">
-<div aria-hidden="true" class="logo-orbit">
-<div class="orbit-logo"><img alt="" loading="eager" src="you-are-the-zombies/logo.png"/></div>
-<div class="orbit-logo"><img alt="" loading="eager" src="assets/zombie-base-logo.png"/></div>
-<div class="orbit-logo"><img alt="" loading="eager" src="hexconomy/logo.png"/></div>
-<div class="orbit-logo"><img alt="" loading="lazy" src="tiny-order-idle-clicker/logo.png"/></div>
-<div class="orbit-logo"><img alt="" loading="lazy" src="sorty-site/logo.png"/></div>
-<div class="orbit-logo"><img alt="" loading="lazy" src="assets/duck-the-brave-duck-logo.png"/></div>
-</div>
-<div class="spotlight-card">
-<div class="spotlight-top">
-<img alt="You Are The Zombies app icon" loading="eager" src="you-are-the-zombies/logo.png"/>
-<div>
-<span class="tag">Featured</span>
-<h2>You Are The Zombies</h2>
-</div>
-</div>
-<p>Reverse tower defense energy: lead the horde, flip the formula, and explore one of the studio's most distinctive game ideas.</p>
-<div aria-label="Featured game tags" class="mini-tags">
-<span class="tag">Strategy</span>
-<span class="tag">Tower defense</span>
-<span class="tag">Undead</span>
-</div>
-<a class="spotlight-store card-link main" href="https://play.google.com/store/apps/details?id=com.youarethezombies.reverse.towerdefense" rel="noopener noreferrer" target="_blank">Available on Play Store</a></div>
-</aside>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a href="/" aria-label="Aeolian codelab home"><b class="brand"><svg width="38" height="34" viewBox="0 0 38 34" fill="#64f3d2"><path d="M0 33v-8h4v-8h4V9h4V1h12v8h-4v8h-4v8h-4v8z"/><path d="M18 33v-7h4v-8h4v-6h3v6h4v8h4v7z" fill="#a396ff"/></svg>Aeolian<span>codelab</span></b></a>
+<nav aria-label="Main"><a href="/#games">Games &amp; apps</a>
+<details><summary>Genres <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dropdown"><a href="/idle-games/">Idle games</a><a href="/tower-defense-games/">Tower defense games</a><a href="/puzzle-games/">Puzzle games</a><a href="/strategy-games/">Strategy games</a><a href="/roguelike-games/">Roguelike games</a><a href="/simulation-games/">Simulation games</a><a href="/party-trivia-games/">Party &amp; trivia games</a><a href="/action-games/">Action games</a><a href="/apps/">Android apps</a></div></details>
+<a href="/#studio">Studio</a></nav>
+<a class="outline" href="mailto:aeoliancodelab@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Contact</a>
+<details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></summary>
+<div class="dropdown"><a href="/#games">Games &amp; apps</a><a href="/idle-games/">Idle games</a><a href="/tower-defense-games/">Tower defense games</a><a href="/puzzle-games/">Puzzle games</a><a href="/strategy-games/">Strategy games</a><a href="/roguelike-games/">Roguelike games</a><a href="/simulation-games/">Simulation games</a><a href="/party-trivia-games/">Party &amp; trivia games</a><a href="/action-games/">Action games</a><a href="/apps/">Android apps</a><a href="/#studio">Studio</a><a href="mailto:aeoliancodelab@gmail.com">Contact</a></div></details>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><em><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></svg> INDEPENDENT GAME STUDIO</em>
+<h1>Indie games.<br><span>Tiny worlds.</span></h1>
+<p>Build a city, solve a puzzle or lead a zombie horde. Explore 35 games and apps for Android.</p>
+<a class="btn" href="#games">Browse all games <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div></div>
+<div class="wrap">
+<section><div class="row"><h2>Featured games</h2><a href="#games" class="link">View all <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="grid features"><figure><a href="/you-are-the-zombies/">
+<div class="cover"><img src="/assets/media/you-are-the-zombies-card.webp" alt="" width="600" height="293" loading="lazy"></div>
+<div class="cap"><h3>You Are Zombies<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>Reverse tower defense</p></div></a></figure><figure><a href="/zombie-base/">
+<div class="cover"><img src="/assets/media/zombie-base-card.webp" alt="" width="600" height="293" loading="lazy"></div>
+<div class="cap"><h3>Zombie Base<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>Tower defense</p></div></a></figure><figure><a href="/illuminati-conspiracy-idle-clicker/">
+<div class="cover"><img src="/assets/media/illuminati-conspiracy-idle-clicker-card.webp" alt="" width="600" height="293" loading="lazy"></div>
+<div class="cap"><h3>Illuminati Clicker<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>Idle clicker</p></div></a></figure><figure><a href="/72-days/">
+<div class="cover"><img src="/assets/media/72-days-card.webp" alt="" width="600" height="293" loading="lazy"></div>
+<div class="cap"><h3>72 Days<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>World strategy</p></div></a></figure></div></section>
+<section class="catalog" id="games"><div class="row">
+<h2>Games &amp; apps <sup aria-live="polite" id="total">35</sup></h2>
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" aria-label="Search games and apps" placeholder="Search by title or genre"></label></div>
+<div class="tabs"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="idle" aria-pressed="false">Idle</button><button type="button" data-filter="tower-defense" aria-pressed="false">Tower defense</button><button type="button" data-filter="puzzle" aria-pressed="false">Puzzle</button><button type="button" data-filter="strategy" aria-pressed="false">Strategy</button><button type="button" data-filter="roguelike" aria-pressed="false">Roguelike</button><button type="button" data-filter="simulation" aria-pressed="false">Simulation</button><button type="button" data-filter="party" aria-pressed="false">Party &amp; trivia</button><button type="button" data-filter="arcade" aria-pressed="false">Action</button><button type="button" data-filter="app" aria-pressed="false">Apps</button></div>
+<div class="grid games"><article data-tags="tower-defense strategy" data-search="you are the zombies reverse tower defense strategy undead apocalypse">
+<a class="entry" href="/you-are-the-zombies/"><img src="/assets/icons/you-are-the-zombies.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>You Are Zombies</b><small>Reverse tower defense</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.youarethezombies.reverse.towerdefense" aria-label="Get You Are Zombies on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/you-are-the-zombies/documents/privacy.html" aria-label="You Are Zombies privacy policy">Privacy</a>
+<a href="/you-are-the-zombies/documents/termsandcondition.html" aria-label="You Are Zombies terms">Terms</a></div></article>
+<article data-tags="roguelike strategy" data-search="break the forest roguelike deck builder card game forest tactical">
+<a class="entry" href="/break-the-forest-roguelike/"><img src="/assets/icons/break-the-forest-roguelike.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Break The Forest</b><small>Deck building</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.breaktheforest.cardroguelike" aria-label="Get Break The Forest on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/break-the-forest-roguelike/documents/privacy.html" aria-label="Break The Forest privacy policy">Privacy</a>
+<a href="/break-the-forest-roguelike/documents/termsandcondition.html" aria-label="Break The Forest terms">Terms</a></div></article>
+<article data-tags="strategy simulation" data-search="hexconomy economic empire hexagons strategy city builder economy">
+<a class="entry" href="/hexconomy/"><img src="/assets/icons/hexconomy.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Hexconomy</b><small>Economic strategy</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.hexconomy.cardstrategyboardgame" aria-label="Get Hexconomy on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/hexconomy/documents/privacy.html" aria-label="Hexconomy privacy policy">Privacy</a>
+<a href="/hexconomy/documents/termsandcondition.html" aria-label="Hexconomy terms">Terms</a></div></article>
+<article data-tags="roguelike strategy" data-search="objectrogue object rogue play as anything roguelike experimental">
+<a class="entry" href="/objectrogue/"><img src="/assets/icons/objectrogue.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>ObjectRogue</b><small>Roguelike</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.objectrogue.play.as.anything" aria-label="Get ObjectRogue on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/objectrogue/documents/privacy.html" aria-label="ObjectRogue privacy policy">Privacy</a>
+<a href="/objectrogue/documents/termsandcondition.html" aria-label="ObjectRogue terms">Terms</a></div></article>
+<article data-tags="idle strategy" data-search="monster admin idle clicker manage monsters fight heroes fantasy goblin admin">
+<a class="entry" href="/monster-admin/"><img src="/assets/icons/monster-admin.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Monster Admin: Idle Clicker</b><small>Monster management</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=monster.admin.idle.clicker" aria-label="Get Monster Admin: Idle Clicker on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/monster-admin/documents/privacy.html" aria-label="Monster Admin: Idle Clicker privacy policy">Privacy</a>
+<a href="/monster-admin/documents/termsandcondition.html" aria-label="Monster Admin: Idle Clicker terms">Terms</a></div></article>
+<article data-tags="idle" data-search="tiny order idle clicker cult grow magic occult">
+<a class="entry" href="/tiny-order-idle-clicker/"><img src="/assets/icons/tiny-order-idle-clicker.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Tiny Order: Idle Clicker</b><small>Idle clicker</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinyorder.idle.cult.clicker" aria-label="Get Tiny Order: Idle Clicker on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/tiny-order-idle-clicker/documents/privacy.html" aria-label="Tiny Order: Idle Clicker privacy policy">Privacy</a>
+<a href="/tiny-order-idle-clicker/documents/termsandcondition.html" aria-label="Tiny Order: Idle Clicker terms">Terms</a></div></article>
+<article data-tags="idle" data-search="the stone zombie idle clicker undead upgrades click your way to the top">
+<a class="entry" href="/the-stone-zombie-idle-clicker/"><img src="/assets/icons/the-stone-zombie-idle-clicker.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>The Stone: Zombie Idle Clicker</b><small>Zombie clicker</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.thestone.zombieidleclicker" aria-label="Get The Stone: Zombie Idle Clicker on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/the-stone-zombie-idle-clicker/documents/privacy.html" aria-label="The Stone: Zombie Idle Clicker privacy policy">Privacy</a>
+<a href="/the-stone-zombie-idle-clicker/documents/termsandcondition.html" aria-label="The Stone: Zombie Idle Clicker terms">Terms</a></div></article>
+<article data-tags="idle simulation" data-search="midnight mug cafe idle clicker cryptids cafe cozy monsters coffee idle co coffee cafe clicker cliker">
+<a class="entry" href="/midnight-mug-cafe-idle-clicker/"><img src="/assets/icons/midnight-mug-cafe-idle-clicker.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Midnight Mug Cafe</b><small>Café management</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.midnightmug.cafe.idle.cliker" aria-label="Get Midnight Mug Cafe on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/midnight-mug-cafe-idle-clicker/documents/privacy.html" aria-label="Midnight Mug Cafe privacy policy">Privacy</a>
+<a href="/midnight-mug-cafe-idle-clicker/documents/termsandcondition.html" aria-label="Midnight Mug Cafe terms">Terms</a></div></article>
+<article data-tags="idle" data-search="illuminati conspiracy idle clicker secret society click your way to the top">
+<a class="entry" href="/illuminati-conspiracy-idle-clicker/"><img src="/assets/icons/illuminati-conspiracy-idle-clicker.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Illuminati Clicker</b><small>Idle clicker</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.nwo.order.world.illuminaticonspiracy" aria-label="Get Illuminati Clicker on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/illuminati-conspiracy-idle-clicker/documents/privacy.html" aria-label="Illuminati Clicker privacy policy">Privacy</a>
+<a href="/illuminati-conspiracy-idle-clicker/documents/termsandcondition.html" aria-label="Illuminati Clicker terms">Terms</a></div></article>
+<article data-tags="puzzle" data-search="sorty liquid puzzle game sorting colors bottles puzzle">
+<a class="entry" href="/sorty-site/"><img src="/assets/icons/sorty-site.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Sorty - Liquid Puzzle Game</b><small>Color sorting</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.sorty.liquid.puzzle.sort" aria-label="Get Sorty - Liquid Puzzle Game on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/sorty-site/documents/privacy.html" aria-label="Sorty - Liquid Puzzle Game privacy policy">Privacy</a>
+<a href="/sorty-site/documents/termsandcondition.html" aria-label="Sorty - Liquid Puzzle Game terms">Terms</a></div></article>
+<article data-tags="puzzle arcade" data-search="trend swipe matching game swipe puzzle casual">
+<a class="entry" href="/trend-swipe/"><img src="/assets/icons/trend-swipe.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Trend Swipe</b><small>Matching puzzle</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.trend.swipe.color.matching.game" aria-label="Get Trend Swipe on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/trend-swipe/documents/privacy.html" aria-label="Trend Swipe privacy policy">Privacy</a>
+<a href="/trend-swipe/documents/termsandcondition.html" aria-label="Trend Swipe terms">Terms</a></div></article>
+<article data-tags="strategy" data-search="72 days world control strategy conquest">
+<a class="entry" href="/72-days/"><img src="/assets/icons/72-days.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>72 Days</b><small>World strategy</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.seventytwo.days.illuminaty.conspiracy" aria-label="Get 72 Days on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/72-days/documents/privacy.html" aria-label="72 Days privacy policy">Privacy</a>
+<a href="/72-days/documents/termsandcondition.html" aria-label="72 Days terms">Terms</a></div></article>
+<article data-tags="party" data-search="bingo party game classic number 90">
+<a class="entry" href="/bingo/"><img src="/assets/icons/bingo.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Bingo</b><small>Number draw</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.estrazione.bingo.christmas.natale.tombola.bingo" aria-label="Get Bingo on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/bingo/documents/privacy.html" aria-label="Bingo privacy policy">Privacy</a>
+<a href="/bingo/documents/termsandcondition.html" aria-label="Bingo terms">Terms</a></div></article>
+<article data-tags="party" data-search="ghigliottina word quiz italian game party trivia">
+<a class="entry" href="/ghigliottina/"><img src="/assets/icons/ghigliottina.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Ghigliottina</b><small>Word quiz</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.calendapp.ghigliottina.eredita" aria-label="Get Ghigliottina on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/ghigliottina/documents/privacy.html" aria-label="Ghigliottina privacy policy">Privacy</a>
+<a href="/ghigliottina/documents/termsandcondition.html" aria-label="Ghigliottina terms">Terms</a></div></article>
+<article data-tags="party app" data-search="indovinelli android riddles italian trivia quiz app">
+<a class="entry" href="/indovinelli-android/"><img src="/assets/icons/indovinelli-android.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Indovinelli</b><small>Italian riddles</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.parole.indovinelli" aria-label="Get Indovinelli on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/indovinelli-android/documents/privacy.html" aria-label="Indovinelli privacy policy">Privacy</a>
+<a href="/indovinelli-android/documents/termsandcondition.html" aria-label="Indovinelli terms">Terms</a></div></article>
+<article data-tags="app party" data-search="barzellette tristi freddure android jokes italian humor app">
+<a class="entry" href="/barzellette-tristi-e-freddure-android/"><img src="/assets/icons/barzellette-tristi-e-freddure-android.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Barzellette Tristi e Freddure</b><small>Italian jokes</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=it.parole.freddure.barzellette" aria-label="Get Barzellette Tristi e Freddure on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/barzellette-tristi-e-freddure-android/documents/privacy.html" aria-label="Barzellette Tristi e Freddure privacy policy">Privacy</a>
+<a href="/barzellette-tristi-e-freddure-android/documents/termsandcondition.html" aria-label="Barzellette Tristi e Freddure terms">Terms</a></div></article>
+<article data-tags="app" data-search="squeaky toys dog app friendly pets toys">
+<a class="entry" href="/squeaky-toys/"><img src="/assets/icons/squeaky-toys.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Squeaky Toys</b><small>Dog sounds</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.dogapp.squeakytoy" aria-label="Get Squeaky Toys on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/squeaky-toys/documents/privacy.html" aria-label="Squeaky Toys privacy policy">Privacy</a>
+<a href="/squeaky-toys/documents/termsandcondition.html" aria-label="Squeaky Toys terms">Terms</a></div></article>
+<article data-tags="idle strategy" data-search="doomsday refuge idle post apocalyptic survival apocalypse shelter">
+<a class="entry" href="/doomsday-refuge-idle/"><img src="/assets/icons/doomsday-refuge-idle.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Doomsday Refuge: Idle</b><small>Survival strategy</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.doomsday.refuge.idle" aria-label="Get Doomsday Refuge: Idle on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/doomsday-refuge-idle/documents/privacy.html" aria-label="Doomsday Refuge: Idle privacy policy">Privacy</a>
+<a href="/doomsday-refuge-idle/documents/termsandcondition.html" aria-label="Doomsday Refuge: Idle terms">Terms</a></div></article>
+<article data-tags="simulation idle strategy" data-search="code bad vibes good idle ai llm startup coding business">
+<a class="entry" href="/code-bad-vibes-good/"><img src="/assets/icons/code-bad-vibes-good.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Code Bad, Vibes Good: Idle</b><small>Startup simulation</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.codebad.vibesgood.idle" aria-label="Get Code Bad, Vibes Good: Idle on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/code-bad-vibes-good/documents/privacy.html" aria-label="Code Bad, Vibes Good: Idle privacy policy">Privacy</a>
+<a href="/code-bad-vibes-good/documents/termsandcondition.html" aria-label="Code Bad, Vibes Good: Idle terms">Terms</a></div></article>
+<article data-tags="strategy simulation idle" data-search="dust and glory gladiators ludus management gladiator arena roman strategy">
+<a class="entry" href="/dust-and-glory-gladiators/"><img src="/assets/icons/dust-and-glory-gladiators.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Dust and Glory: Gladiators</b><small>Gladiator management</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.dust.and.glory.gladiators" aria-label="Get Dust and Glory: Gladiators on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/dust-and-glory-gladiators/documents/privacy.html" aria-label="Dust and Glory: Gladiators privacy policy">Privacy</a>
+<a href="/dust-and-glory-gladiators/documents/termsandcondition.html" aria-label="Dust and Glory: Gladiators terms">Terms</a></div></article>
+<article data-tags="tower-defense idle strategy" data-search="spawn the aliens idle td reverse tower defense aliens clicker">
+<a class="entry" href="/spawn-the-aliens/"><img src="/assets/icons/spawn-the-aliens.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Spawn the Aliens: Idle TD</b><small>Reverse tower defense</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.spawnthealiens.idle.td" aria-label="Get Spawn the Aliens: Idle TD on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/spawn-the-aliens/documents/privacy.html" aria-label="Spawn the Aliens: Idle TD privacy policy">Privacy</a>
+<a href="/spawn-the-aliens/documents/termsandcondition.html" aria-label="Spawn the Aliens: Idle TD terms">Terms</a></div></article>
+<article data-tags="app" data-search="pawsprint cat game cats paw sprint pet app">
+<a class="entry" href="/paw-sprint-cat-game/"><img src="/assets/icons/paw-sprint-cat-game.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>PawSprint: Cat Game</b><small>Cat game</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.pawsprint.catgame" aria-label="Get PawSprint: Cat Game on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/paw-sprint-cat-game/documents/privacy.html" aria-label="PawSprint: Cat Game privacy policy">Privacy</a>
+<a href="/paw-sprint-cat-game/documents/termsandcondition.html" aria-label="PawSprint: Cat Game terms">Terms</a></div></article>
+<article data-tags="idle" data-search="idle disclosure ufo uap aliens leak files intel operations">
+<a class="entry" href="/idle-disclosure-ufo-uap/"><img src="/assets/icons/idle-disclosure-ufo-uap.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Idle Disclosure: UFO and UAP</b><small>Idle operations</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.idledisclosure.ufoanduap" aria-label="Get Idle Disclosure: UFO and UAP on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/idle-disclosure-ufo-uap/documents/privacy.html" aria-label="Idle Disclosure: UFO and UAP privacy policy">Privacy</a>
+<a href="/idle-disclosure-ufo-uap/documents/termsandcondition.html" aria-label="Idle Disclosure: UFO and UAP terms">Terms</a></div></article>
+<article data-tags="tower-defense idle strategy arcade" data-search="loud invasion tower defense humans aliens idle clicker">
+<a class="entry" href="/loud-invasion/"><img src="/assets/icons/loud-invasion.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Loud Invasion</b><small>Idle tower defense</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.loudinvasion.idle.td" aria-label="Get Loud Invasion on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/loud-invasion/documents/privacy.html" aria-label="Loud Invasion privacy policy">Privacy</a>
+<a href="/loud-invasion/documents/termsandcondition.html" aria-label="Loud Invasion terms">Terms</a></div></article>
+<article data-tags="idle" data-search="mars colony space gold">
+<a class="entry" href="/clicking-mars/"><img src="/assets/icons/clicking-mars.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Clicking Mars</b><small>Space clicker</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=clicking.mars.idle.colony" aria-label="Get Clicking Mars on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/clicking-mars/documents/privacy.html" aria-label="Clicking Mars privacy policy">Privacy</a>
+<a href="/clicking-mars/documents/termsandcondition.html" aria-label="Clicking Mars terms">Terms</a></div></article>
+<article data-tags="simulation idle" data-search="destroy earth god simulator planet clicker">
+<a class="entry" href="/destroy-earth-god-simulator/"><img src="/assets/icons/destroy-earth-god-simulator.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Destroy Earth: God Simulator</b><small>God simulator</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.destroy.earth.god.simulator" aria-label="Get Destroy Earth: God Simulator on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/destroy-earth-god-simulator/documents/privacy.html" aria-label="Destroy Earth: God Simulator privacy policy">Privacy</a>
+<a href="/destroy-earth-god-simulator/documents/termsandcondition.html" aria-label="Destroy Earth: God Simulator terms">Terms</a></div></article>
+<article data-tags="app" data-search="dream journal lucid dream diary sleep">
+<a class="entry" href="/dream-journal/"><img src="/assets/icons/dream-journal.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Dream Journal (Lucid Dream)</b><small>Dream journal</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.diary.dream.lucid.dreamjournal" aria-label="Get Dream Journal (Lucid Dream) on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/dream-journal/documents/privacy.html" aria-label="Dream Journal (Lucid Dream) privacy policy">Privacy</a>
+<a href="/dream-journal/documents/termsandcondition.html" aria-label="Dream Journal (Lucid Dream) terms">Terms</a></div></article>
+<article data-tags="simulation strategy" data-search="glory doesnt pay rent npc shop merchant">
+<a class="entry" href="/glory-doesnt-pay-rent/"><img src="/assets/icons/glory-doesnt-pay-rent.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Glory Doesn&#x27;t Pay Rent</b><small>Shop management</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.glory.doesnt.pay.rent.npc.shop" aria-label="Get Glory Doesn&#x27;t Pay Rent on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/glory-doesnt-pay-rent/documents/privacy.html" aria-label="Glory Doesn&#x27;t Pay Rent privacy policy">Privacy</a>
+<a href="/glory-doesnt-pay-rent/documents/termsandcondition.html" aria-label="Glory Doesn&#x27;t Pay Rent terms">Terms</a></div></article>
+<article data-tags="puzzle" data-search="image colour pouring color sorting puzzle">
+<a class="entry" href="/image-color-pouring/"><img src="/assets/icons/image-color-pouring.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Image Color Pouring</b><small>Color puzzle</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.aeoliancodelab.imagecolourpouring" aria-label="Get Image Color Pouring on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/image-color-pouring/documents/privacy.html" aria-label="Image Color Pouring privacy policy">Privacy</a>
+<a href="/image-color-pouring/documents/termsandcondition.html" aria-label="Image Color Pouring terms">Terms</a></div></article>
+<article data-tags="strategy simulation" data-search="island to stars city builder space">
+<a class="entry" href="/island-to-stars/"><img src="/assets/icons/island-to-stars.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Island to Stars</b><small>City builder</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.island.to.stars.citybuilder2d" aria-label="Get Island to Stars on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/island-to-stars/documents/privacy.html" aria-label="Island to Stars privacy policy">Privacy</a>
+<a href="/island-to-stars/documents/termsandcondition.html" aria-label="Island to Stars terms">Terms</a></div></article>
+<article data-tags="tower-defense strategy" data-search="last clean sock tower defense td laundry">
+<a class="entry" href="/last-clean-sock/"><img src="/assets/icons/last-clean-sock.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Last Clean Sock: Tower Defense</b><small>Tower defense</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.last.clean.sock.tower.defense" aria-label="Get Last Clean Sock: Tower Defense on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/last-clean-sock/documents/privacy.html" aria-label="Last Clean Sock: Tower Defense privacy policy">Privacy</a>
+<a href="/last-clean-sock/documents/termsandcondition.html" aria-label="Last Clean Sock: Tower Defense terms">Terms</a></div></article>
+<article data-tags="simulation strategy" data-search="rug restore cleaning tycoon carpet business">
+<a class="entry" href="/rug-restore-cleaning-tycoon/"><img src="/assets/icons/rug-restore-cleaning-tycoon.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Rug Restore: Cleaning Tycoon</b><small>Cleaning tycoon</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.rug.restore.cleaning.tycoon" aria-label="Get Rug Restore: Cleaning Tycoon on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/rug-restore-cleaning-tycoon/documents/privacy.html" aria-label="Rug Restore: Cleaning Tycoon privacy policy">Privacy</a>
+<a href="/rug-restore-cleaning-tycoon/documents/termsandcondition.html" aria-label="Rug Restore: Cleaning Tycoon terms">Terms</a></div></article>
+<article data-tags="roguelike arcade" data-search="scrapyard hero roguelike wasteland survival">
+<a class="entry" href="/scrapyard-hero-roguelike/"><img src="/assets/icons/scrapyard-hero-roguelike.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Scrapyard Hero: Roguelike</b><small>Action roguelike</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.scrapyard.hero.roguelike" aria-label="Get Scrapyard Hero: Roguelike on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/scrapyard-hero-roguelike/documents/privacy.html" aria-label="Scrapyard Hero: Roguelike privacy policy">Privacy</a>
+<a href="/scrapyard-hero-roguelike/documents/termsandcondition.html" aria-label="Scrapyard Hero: Roguelike terms">Terms</a></div></article>
+<article data-tags="tower-defense strategy" data-search="zombie base tower defense td strategy undead base defense featured">
+<a class="entry" href="/zombie-base/"><img src="/assets/icons/zombie-base.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Zombie Base</b><small>Tower defense</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.zombie.base.tower.defence.idle.offline" aria-label="Get Zombie Base on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/zombie-base/documents/privacy.html" aria-label="Zombie Base privacy policy">Privacy</a>
+<a href="/zombie-base/documents/termsandcondition.html" aria-label="Zombie Base terms">Terms</a></div></article>
+<article data-tags="arcade" data-search="duck the brave duck game adventure casual">
+<a class="entry" href="/duck-the-brave-duck/"><img src="/assets/icons/duck-the-brave-duck.webp" width="69" height="69" alt="" loading="lazy">
+<span><b>Duck The Brave Duck</b><small>Endless runner</small></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<div class="quick"><a class="store" href="https://play.google.com/store/apps/details?id=com.duck.the.brave.duck.platformer.run" aria-label="Get Duck The Brave Duck on Google Play" rel="noopener noreferrer" target="_blank"><svg width="20" height="23" viewBox="0 0 20 23"><path d="M1 1L11.6 11.5 1 22Z" fill="#39bbff"/><path d="M1 1L14.5 8.5 11.6 11.5Z" fill="#46e497"/><path d="M1 22L14.5 14.5 11.6 11.5Z" fill="#ff525b"/><path d="M14.5 8.5L20 11.5 14.5 14.5 11.6 11.5Z" fill="#ffcf4c"/></svg> Google Play</a>
+<a href="/duck-the-brave-duck/documents/privacy.html" aria-label="Duck The Brave Duck privacy policy">Privacy</a>
+<a href="/duck-the-brave-duck/documents/termsandcondition.html" aria-label="Duck The Brave Duck terms">Terms</a></div></article></div>
+<p id="empty" hidden>No matches. <button type="button">Reset filters</button></p>
+<div class="more"><button type="button" hidden class="outline">Show more <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button></div>
 </section>
-<section aria-labelledby="featured-title" class="site-shell" id="featured">
-<div class="section-header">
-<div>
-<p class="section-kicker">Featured worlds</p>
-<h2 class="section-title" id="featured-title">Start with the games that show the range.</h2>
-</div>
-<p class="section-copy">These three picks lead the catalogue on Google Play: the undead twist of You Are Zombies, the base-building pressure of Zombie Base, and the cozy idle magic of Tiny Order.</p>
-</div>
-<div class="featured-grid">
-<a aria-label="Available on Play Store: You Are Zombies" class="feature-card" href="https://play.google.com/store/apps/details?id=com.youarethezombies.reverse.towerdefense" rel="noopener noreferrer" style="--glow: rgba(34, 211, 238, 0.46);" target="_blank">
-<img alt="You Are Zombies logo" class="feature-art" loading="lazy" src="you-are-the-zombies/logo.png"/>
-<div class="feature-content">
-<span class="tag">Reverse Tower Defense</span>
-<h3>You Are Zombies</h3>
-<p>Play the other side of the apocalypse and push the horde forward.</p>
-<span class="store-cta">Available on Play Store →</span></div>
-</a>
-<a aria-label="Available on Play Store: Zombie Base" class="feature-card" href="https://play.google.com/store/apps/details?id=com.zombie.base.tower.defence.idle.offline" rel="noopener noreferrer" style="--glow: rgba(251, 113, 133, 0.42);" target="_blank">
-<img alt="Zombie Base logo" class="feature-art" loading="lazy" src="assets/zombie-base-logo.png"/>
-<div class="feature-content">
-<span class="tag">Tower Defense TD</span>
-<h3>Zombie Base</h3>
-<p>Build the base, hold the line, and survive wave after wave.</p>
-<span class="store-cta">Available on Play Store →</span></div>
-</a>
-<a aria-label="Available on Play Store: Tiny Order" class="feature-card" href="https://play.google.com/store/apps/details?id=com.tinyorder.idle.cult.clicker" rel="noopener noreferrer" style="--glow: rgba(168, 85, 247, 0.42);" target="_blank">
-<img alt="Tiny Order logo" class="feature-art" loading="lazy" src="tiny-order-idle-clicker/logo.png"/>
-<div class="feature-content">
-<span class="tag">Idle Clicker</span>
-<h3>Tiny Order</h3>
-<p>A magical idle world of tiny rituals, upgrades, and cozy progression.</p>
-<span class="store-cta">Available on Play Store →</span></div>
-</a>
-</div>
-</section>
-<section aria-labelledby="games-title" class="site-shell" id="games">
-<div class="section-header">
-<div>
-<p class="section-kicker">Complete catalogue</p>
-<h2 class="section-title" id="games-title">Every Aeolian codelab game in one place.</h2>
-</div>
-<p class="section-copy">Search by title, filter by play style, then jump directly to each game on Google Play. Privacy and terms pages remain one tap away.</p>
-</div>
-<div aria-label="Game search and filters" class="toolbar" role="region">
-<label class="search-box">
-<span class="sr-only">Search games</span>
-<svg aria-hidden="true" fill="none" viewbox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg>
-<input autocomplete="off" id="gameSearch" placeholder="Search games, genres, themes..." type="search"/>
-</label>
-<div aria-label="Filter games by category" class="filters">
-<button class="filter-button active" data-filter="all" type="button">All</button>
-<button class="filter-button" data-filter="idle" type="button">Idle</button>
-<button class="filter-button" data-filter="puzzle" type="button">Puzzle</button>
-<button class="filter-button" data-filter="strategy" type="button">Strategy</button>
-<button class="filter-button" data-filter="roguelike" type="button">Roguelike</button>
-<button class="filter-button" data-filter="party" type="button">Party &amp; Trivia</button>
-<button class="filter-button" data-filter="app" type="button">Apps</button>
-</div>
-</div>
-<div class="games-grid" id="gamesGrid">
-<article class="game-card" data-category="strategy tower-defense" data-search="you are the zombies reverse tower defense strategy undead apocalypse">
-<div class="game-head">
-<img alt="You Are The Zombies logo" class="game-logo" loading="lazy" src="you-are-the-zombies/logo.png"/>
-<h3>You Are The Zombies</h3>
-</div>
-<p>Reverse tower defense where the horde is yours to command.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">Tower defense</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: You Are The Zombies" class="card-link main" href="https://play.google.com/store/apps/details?id=com.youarethezombies.reverse.towerdefense" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="you-are-the-zombies/documents/privacy.html">Privacy</a><a class="card-link" href="you-are-the-zombies/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="roguelike strategy cards" data-search="break the forest roguelike deck builder card game forest tactical">
-<div class="game-head">
-<img alt="Break The Forest logo" class="game-logo" loading="lazy" src="break-the-forest-roguelike/logo.png"/>
-<h3>Break The Forest</h3>
-</div>
-<p>A roguelike deck builder built around tense runs and tactical choices.</p>
-<div class="game-tags"><span class="tag">Roguelike</span><span class="tag">Cards</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Break The Forest" class="card-link main" href="https://play.google.com/store/apps/details?id=com.breaktheforest.cardroguelike" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="break-the-forest-roguelike/documents/privacy.html">Privacy</a><a class="card-link" href="break-the-forest-roguelike/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy" data-search="hexconomy economic empire hexagons strategy city builder economy">
-<div class="game-head">
-<img alt="Hexconomy logo" class="game-logo" loading="lazy" src="hexconomy/logo.png"/>
-<h3>Hexconomy</h3>
-</div>
-<p>Build your economic empire on hexagons.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">Economy</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Hexconomy" class="card-link main" href="https://play.google.com/store/apps/details?id=com.hexconomy.cardstrategyboardgame" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="hexconomy/documents/privacy.html">Privacy</a><a class="card-link" href="hexconomy/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="roguelike strategy" data-search="objectrogue object rogue play as anything roguelike experimental">
-<div class="game-head">
-<img alt="ObjectRogue logo" class="game-logo" loading="lazy" src="objectrogue/logo.png"/>
-<h3>ObjectRogue</h3>
-</div>
-<p>Play as anything in a strange, experimental roguelike world.</p>
-<div class="game-tags"><span class="tag">Roguelike</span><span class="tag">Experimental</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: ObjectRogue" class="card-link main" href="https://play.google.com/store/apps/details?id=com.objectrogue.play.as.anything" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="objectrogue/documents/privacy.html">Privacy</a><a class="card-link" href="objectrogue/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle strategy" data-search="monster admin idle clicker manage monsters fight heroes fantasy goblin admin">
-<div class="game-head">
-<img alt="Monster Admin: Idle Clicker logo" class="game-logo" loading="lazy" src="monster-admin/logo.png"/>
-<h3>Monster Admin: Idle Clicker</h3>
-</div>
-<p>Manage your monsters, optimize the lair, and fight heroes.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Monsters</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Monster Admin: Idle Clicker" class="card-link main" href="https://play.google.com/store/apps/details?id=monster.admin.idle.clicker" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="monster-admin/documents/privacy.html">Privacy</a><a class="card-link" href="monster-admin/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="tiny order idle clicker cult grow magic occult">
-<div class="game-head">
-<img alt="Tiny Order: Idle Clicker logo" class="game-logo" loading="lazy" src="tiny-order-idle-clicker/logo.png"/>
-<h3>Tiny Order: Idle Clicker</h3>
-</div>
-<p>Manage your tiny cult, grow the order, and unlock eerie upgrades.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Occult</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Tiny Order: Idle Clicker" class="card-link main" href="https://play.google.com/store/apps/details?id=com.tinyorder.idle.cult.clicker" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="tiny-order-idle-clicker/documents/privacy.html">Privacy</a><a class="card-link" href="tiny-order-idle-clicker/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="the stone zombie idle clicker undead upgrades click your way to the top">
-<div class="game-head">
-<img alt="The Stone: Zombie Idle Clicker logo" class="game-logo" loading="lazy" src="the-stone-zombie-idle-clicker/logo.png"/>
-<h3>The Stone: Zombie Idle Clicker</h3>
-</div>
-<p>Click your way through a zombie-themed idle progression loop.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Zombies</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: The Stone: Zombie Idle Clicker" class="card-link main" href="https://play.google.com/store/apps/details?id=com.thestone.zombieidleclicker" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="the-stone-zombie-idle-clicker/documents/privacy.html">Privacy</a><a class="card-link" href="the-stone-zombie-idle-clicker/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="midnight mug cafe idle clicker cryptids cafe cozy monsters coffee idle co coffee cafe clicker cliker">
-<div class="game-head">
-<img alt="Midnight Mug Cafe: Idle Clicker logo" class="game-logo" loading="lazy" src="midnight-mug-cafe-idle-clicker/logo.png"/>
-<h3>Midnight Mug Cafe - Idle Co.</h3>
-</div>
-<p>A cozy idle cafe experience built around mugs, upgrades, and satisfying progress.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Cafe</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Midnight Mug Cafe - Idle Co." class="card-link main" href="https://play.google.com/store/apps/details?id=com.midnightmug.cafe.idle.cliker" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="midnight-mug-cafe-idle-clicker/documents/privacy.html">Privacy</a><a class="card-link" href="midnight-mug-cafe-idle-clicker/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="illuminati conspiracy idle clicker secret society click your way to the top">
-<div class="game-head">
-<img alt="Illuminati Conspiracy Idle Clicker logo" class="game-logo" loading="lazy" src="illuminati-conspiracy-idle-clicker/logo.png"/>
-<h3>Illuminati Conspiracy Idle Clicker</h3>
-</div>
-<p>Rise through a neon secret society one tap at a time.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Conspiracy</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Illuminati Conspiracy Idle Clicker" class="card-link main" href="https://play.google.com/store/apps/details?id=com.nwo.order.world.illuminaticonspiracy" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="illuminati-conspiracy-idle-clicker/documents/privacy.html">Privacy</a><a class="card-link" href="illuminati-conspiracy-idle-clicker/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="puzzle" data-search="sorty liquid puzzle game sorting colors bottles puzzle">
-<div class="game-head">
-<img alt="Sorty - Liquid Puzzle Game logo" class="game-logo" loading="lazy" src="sorty-site/logo.png"/>
-<h3>Sorty - Liquid Puzzle Game</h3>
-</div>
-<p>A clean liquid sorting puzzle for quick, satisfying sessions.</p>
-<div class="game-tags"><span class="tag">Puzzle</span><span class="tag">Sorting</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Sorty - Liquid Puzzle Game" class="card-link main" href="https://play.google.com/store/apps/details?id=com.sorty.liquid.puzzle.sort" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="sorty-site/documents/privacy.html">Privacy</a><a class="card-link" href="sorty-site/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="puzzle" data-search="trend swipe matching game swipe puzzle casual">
-<div class="game-head">
-<img alt="Trend Swipe logo" class="game-logo" loading="lazy" src="trend-swipe/logo.png"/>
-<h3>Trend Swipe</h3>
-</div>
-<p>A cheerful matching game built for fast swipes and quick decisions.</p>
-<div class="game-tags"><span class="tag">Puzzle</span><span class="tag">Matching</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Trend Swipe" class="card-link main" href="https://play.google.com/store/apps/details?id=com.trend.swipe.color.matching.game" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="trend-swipe/documents/privacy.html">Privacy</a><a class="card-link" href="trend-swipe/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy" data-search="72 days world control strategy conquest">
-<div class="game-head">
-<img alt="72 Days logo" class="game-logo" loading="lazy" src="72-days/logo.png"/>
-<h3>72 Days</h3>
-</div>
-<p>A compact world-control concept with a bold icon and sharp premise.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">World control</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: 72 Days" class="card-link main" href="https://play.google.com/store/apps/details?id=com.seventytwo.days.illuminaty.conspiracy" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="72-days/documents/privacy.html">Privacy</a><a class="card-link" href="72-days/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="party" data-search="bingo party game classic number 90">
-<div class="game-head">
-<img alt="Bingo logo" class="game-logo" loading="lazy" src="bingo/logo.png"/>
-<h3>Bingo</h3>
-</div>
-<p>A simple, familiar party-game page for Bingo players.</p>
-<div class="game-tags"><span class="tag">Party</span><span class="tag">Classic</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Bingo" class="card-link main" href="https://play.google.com/store/apps/details?id=com.estrazione.bingo.christmas.natale.tombola.bingo" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="bingo/documents/privacy.html">Privacy</a><a class="card-link" href="bingo/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="party trivia" data-search="ghigliottina word quiz italian game party trivia">
-<div class="game-head">
-<img alt="Ghigliottina logo" class="game-logo" loading="lazy" src="ghigliottina/logo.png"/>
-<h3>Ghigliottina</h3>
-</div>
-<p>A word-game landing page inspired by Italian quiz-show fun.</p>
-<div class="game-tags"><span class="tag">Trivia</span><span class="tag">Words</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Ghigliottina" class="card-link main" href="https://play.google.com/store/apps/details?id=com.calendapp.ghigliottina.eredita" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="ghigliottina/documents/privacy.html">Privacy</a><a class="card-link" href="ghigliottina/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="party trivia app" data-search="indovinelli android riddles italian trivia quiz app">
-<div class="game-head">
-<img alt="Indovinelli logo" class="game-logo" loading="lazy" src="indovinelli-android/logo.png"/>
-<h3>Indovinelli</h3>
-</div>
-<p>Italian riddles for Android, made for quick laughs and clever answers.</p>
-<div class="game-tags"><span class="tag">Trivia</span><span class="tag">Android</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Indovinelli" class="card-link main" href="https://play.google.com/store/apps/details?id=com.parole.indovinelli" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="indovinelli-android/documents/privacy.html">Privacy</a><a class="card-link" href="indovinelli-android/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="app party" data-search="barzellette tristi freddure android jokes italian humor app">
-<div class="game-head">
-<img alt="Barzellette Tristi e Freddure logo" class="game-logo" loading="lazy" src="barzellette-tristi-e-freddure-android/logo.png"/>
-<h3>Barzellette Tristi e Freddure</h3>
-</div>
-<p>Italian sad jokes and freddure for Android.</p>
-<div class="game-tags"><span class="tag">Humor</span><span class="tag">Android</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Barzellette Tristi e Freddure" class="card-link main" href="https://play.google.com/store/apps/details?id=it.parole.freddure.barzellette" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="barzellette-tristi-e-freddure-android/documents/privacy.html">Privacy</a><a class="card-link" href="barzellette-tristi-e-freddure-android/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="app" data-search="squeaky toys dog app friendly pets toys">
-<div class="game-head">
-<img alt="Squeaky Toys logo" class="game-logo" loading="lazy" src="squeaky-toys/logo.png"/>
-<h3>Squeaky Toys</h3>
-</div>
-<p>A dog-friendly playful app page with a soft, pet-first personality.</p>
-<div class="game-tags"><span class="tag">App</span><span class="tag">Pets</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Squeaky Toys" class="card-link main" href="https://play.google.com/store/apps/details?id=com.dogapp.squeakytoy" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="squeaky-toys/documents/privacy.html">Privacy</a><a class="card-link" href="squeaky-toys/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle strategy" data-search="doomsday refuge idle post apocalyptic survival apocalypse shelter">
-<div class="game-head">
-<img alt="Doomsday Refuge: Idle logo" class="game-logo" loading="lazy" src="doomsday-refuge-idle/logo.png"/>
-<h3>Doomsday Refuge: Idle</h3>
-</div>
-<p>Survive in a post-apocalyptic world and build a refuge for the end times.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Survival</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Doomsday Refuge: Idle" class="card-link main" href="https://play.google.com/store/apps/details?id=com.doomsday.refuge.idle" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="doomsday-refuge-idle/documents/privacy.html">Privacy</a><a class="card-link" href="doomsday-refuge-idle/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle strategy" data-search="code bad vibes good idle ai llm startup coding business">
-<div class="game-head">
-<img alt="Code bad, Vibes Good: Idle logo" class="game-logo" loading="lazy" src="code-bad-vibes-good/logo.png"/>
-<h3>Code bad, Vibes Good: Idle</h3>
-</div>
-<p>Use AI and LLMs to grow a startup through an idle progression loop.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Startup</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Code bad, Vibes Good: Idle" class="card-link main" href="https://play.google.com/store/apps/details?id=com.codebad.vibesgood.idle" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="code-bad-vibes-good/documents/privacy.html">Privacy</a><a class="card-link" href="code-bad-vibes-good/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy idle" data-search="dust and glory gladiators ludus management gladiator arena roman strategy">
-<div class="game-head">
-<img alt="Dust and Glory: Gladiators logo" class="game-logo" loading="lazy" src="dust-and-glory-gladiators/logo.png"/>
-<h3>Dust and Glory: Gladiators</h3>
-</div>
-<p>Manage your ludus, train gladiators, and chase glory in the arena.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">Gladiators</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Dust and Glory: Gladiators" class="card-link main" href="https://play.google.com/store/apps/details?id=com.dust.and.glory.gladiators" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="dust-and-glory-gladiators/documents/privacy.html">Privacy</a><a class="card-link" href="dust-and-glory-gladiators/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle strategy tower-defense" data-search="spawn the aliens idle td reverse tower defense aliens clicker">
-<div class="game-head">
-<img alt="Spawn the Aliens: Idle TD logo" class="game-logo" loading="lazy" src="spawn-the-aliens/logo.png"/>
-<h3>Spawn the Aliens: Idle TD</h3>
-</div>
-<p>A reverse tower defense idea with aliens, spawning, and idle clicker momentum.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Tower defense</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Spawn the Aliens: Idle TD" class="card-link main" href="https://play.google.com/store/apps/details?id=com.spawnthealiens.idle.td" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="spawn-the-aliens/documents/privacy.html">Privacy</a><a class="card-link" href="spawn-the-aliens/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="app" data-search="pawsprint cat game cats paw sprint pet app">
-<div class="game-head">
-<img alt="PawSprint: Cat Game logo" class="game-logo" loading="lazy" src="paw-sprint-cat-game/logo.png"/>
-<h3>PawSprint: Cat Game</h3>
-</div>
-<p>A playful game designed for cats, with a bright pet-first focus.</p>
-<div class="game-tags"><span class="tag">App</span><span class="tag">Cats</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: PawSprint: Cat Game" class="card-link main" href="https://play.google.com/store/apps/details?id=com.pawsprint.catgame" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="paw-sprint-cat-game/documents/privacy.html">Privacy</a><a class="card-link" href="paw-sprint-cat-game/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="idle disclosure ufo uap aliens leak files intel operations">
-<div class="game-head">
-<img alt="Idle Disclosure: Ufo And UAP logo" class="game-logo" loading="lazy" src="idle-disclosure-ufo-uap/logo.png"/>
-<h3>Idle Disclosure: Ufo And UAP</h3>
-</div>
-<p>Leak files, run idle operations, and expand your hidden intel network.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">UFO</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Idle Disclosure: Ufo And UAP" class="card-link main" href="https://play.google.com/store/apps/details?id=com.idledisclosure.ufoanduap" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="idle-disclosure-ufo-uap/documents/privacy.html">Privacy</a><a class="card-link" href="idle-disclosure-ufo-uap/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle strategy tower-defense" data-search="loud invasion tower defense humans aliens idle clicker">
-<div class="game-head">
-<img alt="Loud Invasion logo" class="game-logo" loading="lazy" src="loud-invasion/logo.png"/>
-<h3>Loud Invasion</h3>
-</div>
-<p>A humans-versus-aliens tower defense game with a strong idle clicker loop.</p>
-<div class="game-tags"><span class="tag">Tower defense</span><span class="tag">Idle</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Loud Invasion" class="card-link main" href="https://play.google.com/store/apps/details?id=com.loudinvasion.idle.td" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="loud-invasion/documents/privacy.html">Privacy</a><a class="card-link" href="loud-invasion/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="mars colony space gold">
-<div class="game-head">
-<img alt="Clicking Mars logo" class="game-logo" loading="lazy" src="clicking-mars/logo.png"/>
-<h3>Clicking Mars</h3>
-</div>
-<p>Tap your ship to earn gold and grow your colony on Mars.</p>
-<div class="game-tags"><span class="tag">Idle</span><span class="tag">Clicker</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Clicking Mars" class="card-link main" href="https://play.google.com/store/apps/details?id=clicking.mars.idle.colony" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="clicking-mars/documents/privacy.html">Privacy</a><a class="card-link" href="clicking-mars/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="idle" data-search="destroy earth god simulator planet clicker">
-<div class="game-head">
-<img alt="Destroy Earth: God Simulator logo" class="game-logo" loading="lazy" src="destroy-earth-god-simulator/logo.png"/>
-<h3>Destroy Earth: God Simulator</h3>
-</div>
-<p>Tap to unleash your powers and see how much destruction one planet can take.</p>
-<div class="game-tags"><span class="tag">Clicker</span><span class="tag">Simulation</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Destroy Earth: God Simulator" class="card-link main" href="https://play.google.com/store/apps/details?id=com.destroy.earth.god.simulator" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="destroy-earth-god-simulator/documents/privacy.html">Privacy</a><a class="card-link" href="destroy-earth-god-simulator/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="app" data-search="dream journal lucid dream diary sleep">
-<div class="game-head">
-<img alt="Dream Journal (Lucid Dream) logo" class="game-logo" loading="lazy" src="dream-journal/logo.png"/>
-<h3>Dream Journal (Lucid Dream)</h3>
-</div>
-<p>Write down your dreams while the details are still fresh.</p>
-<div class="game-tags"><span class="tag">App</span><span class="tag">Journal</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Dream Journal (Lucid Dream)" class="card-link main" href="https://play.google.com/store/apps/details?id=com.diary.dream.lucid.dreamjournal" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="dream-journal/documents/privacy.html">Privacy</a><a class="card-link" href="dream-journal/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy" data-search="glory doesnt pay rent npc shop merchant">
-<div class="game-head">
-<img alt="Glory Doesn't Pay Rent logo" class="game-logo" loading="lazy" src="glory-doesnt-pay-rent/logo.png"/>
-<h3>Glory Doesn't Pay Rent</h3>
-</div>
-<p>Run the shop where adventurers spend their hard-earned gold.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">Shopkeeping</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Glory Doesn't Pay Rent" class="card-link main" href="https://play.google.com/store/apps/details?id=com.glory.doesnt.pay.rent.npc.shop" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="glory-doesnt-pay-rent/documents/privacy.html">Privacy</a><a class="card-link" href="glory-doesnt-pay-rent/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="puzzle" data-search="image colour pouring color sorting puzzle">
-<div class="game-head">
-<img alt="Image Color Pouring logo" class="game-logo" loading="lazy" src="image-color-pouring/logo.png"/>
-<h3>Image Color Pouring</h3>
-</div>
-<p>Sort the layers in each glass and pour the right colors to reveal a picture.</p>
-<div class="game-tags"><span class="tag">Puzzle</span><span class="tag">Colors</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Image Color Pouring" class="card-link main" href="https://play.google.com/store/apps/details?id=com.aeoliancodelab.imagecolourpouring" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="image-color-pouring/documents/privacy.html">Privacy</a><a class="card-link" href="image-color-pouring/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy" data-search="island to stars city builder space">
-<div class="game-head">
-<img alt="Island to Stars logo" class="game-logo" loading="lazy" src="island-to-stars/logo.png"/>
-<h3>Island to Stars</h3>
-</div>
-<p>Build a city on a small island and set your sights on the stars.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">City builder</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Island to Stars" class="card-link main" href="https://play.google.com/store/apps/details?id=com.island.to.stars.citybuilder2d" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="island-to-stars/documents/privacy.html">Privacy</a><a class="card-link" href="island-to-stars/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy tower-defense" data-search="last clean sock tower defense td laundry">
-<div class="game-head">
-<img alt="Last Clean Sock: Tower Defense logo" class="game-logo" loading="lazy" src="last-clean-sock/logo.png"/>
-<h3>Last Clean Sock: Tower Defense</h3>
-</div>
-<p>Set up your defenses to keep the last clean sock out of the dirty laundry.</p>
-<div class="game-tags"><span class="tag">Strategy</span><span class="tag">Tower defense</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Last Clean Sock: Tower Defense" class="card-link main" href="https://play.google.com/store/apps/details?id=com.last.clean.sock.tower.defense" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="last-clean-sock/documents/privacy.html">Privacy</a><a class="card-link" href="last-clean-sock/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy" data-search="rug restore cleaning tycoon carpet business">
-<div class="game-head">
-<img alt="Rug Restore: Cleaning Tycoon logo" class="game-logo" loading="lazy" src="rug-restore-cleaning-tycoon/logo.png"/>
-<h3>Rug Restore: Cleaning Tycoon</h3>
-</div>
-<p>Scrub away the dirt to uncover colorful patterns and grow your rug cleaning business.</p>
-<div class="game-tags"><span class="tag">Tycoon</span><span class="tag">Management</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Rug Restore: Cleaning Tycoon" class="card-link main" href="https://play.google.com/store/apps/details?id=com.rug.restore.cleaning.tycoon" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="rug-restore-cleaning-tycoon/documents/privacy.html">Privacy</a><a class="card-link" href="rug-restore-cleaning-tycoon/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="roguelike" data-search="scrapyard hero roguelike wasteland survival">
-<div class="game-head">
-<img alt="Scrapyard Hero: Roguelike logo" class="game-logo" loading="lazy" src="scrapyard-hero-roguelike/logo.png"/>
-<h3>Scrapyard Hero: Roguelike</h3>
-</div>
-<p>Fight through the wasteland and see how far you can get on each run.</p>
-<div class="game-tags"><span class="tag">Roguelike</span><span class="tag">Action</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Scrapyard Hero: Roguelike" class="card-link main" href="https://play.google.com/store/apps/details?id=com.scrapyard.hero.roguelike" rel="noopener noreferrer" target="_blank">Available on Play Store</a><a class="card-link" href="scrapyard-hero-roguelike/documents/privacy.html">Privacy</a><a class="card-link" href="scrapyard-hero-roguelike/documents/termsandcondition.html">Terms</a></div>
-</article>
-<article class="game-card" data-category="strategy tower-defense" data-search="zombie base tower defense td strategy undead base defense featured">
-<div class="game-head">
-<img alt="Zombie Base logo" class="game-logo" loading="lazy" src="assets/zombie-base-logo.png"/>
-<h3>Zombie Base: Tower Defense TD</h3>
-</div>
-<p>External landing page for a zombie-themed tower defense game.</p>
-<div class="game-tags"><span class="tag">Tower defense</span><span class="tag">Featured</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Zombie Base: Tower Defense TD" class="card-link main" href="https://play.google.com/store/apps/details?id=com.zombie.base.tower.defence.idle.offline" rel="noopener noreferrer" target="_blank">Available on Play Store</a></div>
-</article>
-<article class="game-card" data-category="app puzzle" data-search="duck the brave duck game external adventure casual">
-<div class="game-head">
-<img alt="Duck: The Brave Duck logo" class="game-logo" loading="lazy" src="assets/duck-the-brave-duck-logo.png"/>
-<h3>Duck The Brave Duck</h3>
-</div>
-<p>A cute endless runner adventure with jumps, obstacles, stars, and brave little ducks.</p>
-<div class="game-tags"><span class="tag">Adventure</span><span class="tag">External</span></div>
-<div class="card-actions"><a aria-label="Available on Play Store: Duck The Brave Duck" class="card-link main" href="https://play.google.com/store/apps/details?id=com.duck.the.brave.duck.platformer.run" rel="noopener noreferrer" target="_blank">Available on Play Store</a></div>
-</article>
-</div>
-<p class="no-results" id="noResults">No games match that search yet. Try another title, genre, or theme.</p>
-</section>
-<section aria-labelledby="studio-title" class="site-shell" id="studio">
-<div class="studio-grid">
-<div class="studio-card">
-<p class="section-kicker">Studio DNA</p>
-<h2 id="studio-title">Small games with loud ideas.</h2>
-<p>Aeolian codelab is a catalogue of fast prototypes, quirky mechanics, approachable mobile pages, and memorable icons. This hub gives every project a cleaner home while keeping the route to policies and app pages simple.</p>
-</div>
-<div class="principles">
-<div class="principle-card">
-<div aria-hidden="true" class="principle-icon">⚡</div>
-<h3>Instantly readable</h3>
-<p>Clear cards, quick tags, direct links, and a searchable catalogue make every game easy to find.</p>
-</div>
-<div class="principle-card">
-<div aria-hidden="true" class="principle-icon">🎮</div>
-<h3>Genre variety</h3>
-<p>Idle progression, roguelike runs, puzzles, strategy, trivia, and playful apps all live together.</p>
-</div>
-<div class="principle-card">
-<div aria-hidden="true" class="principle-icon">📱</div>
-<h3>Mobile friendly</h3>
-<p>The layout is responsive, touch-friendly, and built to look polished from phone to desktop.</p>
-</div>
-<div class="principle-card">
-<div aria-hidden="true" class="principle-icon">🔎</div>
-<h3>SEO ready</h3>
-<p>Semantic HTML, metadata, structured data, accessible text, and descriptive content help the site present well.</p>
-</div>
-</div>
-</div>
-</section>
-</main>
-<footer class="site-shell footer">
-<div class="footer-inner">
-<p>© <span id="year"></span> Aeolian codelab. All games, apps, and pages in one hub.</p>
-<div aria-label="Footer links" class="footer-links">
-<a href="#top">Back to top</a>
-<a href="#games">All games</a>
-<a href="https://tocarepo.github.io/" rel="noopener noreferrer" target="_blank">GitHub Pages</a>
-</div>
-</div>
-</footer>
-<style>
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-  </style>
-<script>
-    const searchInput = document.querySelector('#gameSearch');
-    const cards = Array.from(document.querySelectorAll('.game-card'));
-    const filterButtons = Array.from(document.querySelectorAll('.filter-button'));
-    const noResults = document.querySelector('#noResults');
-    const year = document.querySelector('#year');
-    let activeFilter = 'all';
-
-    year.textContent = new Date().getFullYear();
-
-    function normalize(value) {
-      return value.toLowerCase().trim();
-    }
-
-    function applyFilters() {
-      const query = normalize(searchInput.value);
-      let visibleCount = 0;
-
-      cards.forEach((card) => {
-        const categories = normalize(card.dataset.category || '');
-        const searchable = normalize(`${card.textContent} ${card.dataset.search || ''}`);
-        const matchesFilter = activeFilter === 'all' || categories.includes(activeFilter);
-        const matchesSearch = !query || searchable.includes(query);
-        const isVisible = matchesFilter && matchesSearch;
-
-        card.classList.toggle('hidden', !isVisible);
-        if (isVisible) visibleCount += 1;
-      });
-
-      noResults.style.display = visibleCount ? 'none' : 'block';
-    }
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        activeFilter = button.dataset.filter;
-        filterButtons.forEach((item) => {
-          const isActive = item === button;
-          item.classList.toggle('active', isActive);
-          item.setAttribute('aria-pressed', String(isActive));
-        });
-        applyFilters();
-      });
-      button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
-    });
-
-    searchInput.addEventListener('input', applyFilters);
-  </script>
+<section class="studio" id="studio"><div><em><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/></svg> THE STUDIO</em><h2>Aeolian codelab</h2></div>
+<div><p>We make independent games and apps for Android. Sometimes you defend the last gate against the undead. Sometimes you lead the horde. Our smaller experiments include Italian word games, a dream journal and even a game for cats.</p>
+<a href="mailto:aeoliancodelab@gmail.com" class="link">Contact the studio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+<section><h2>Explore by genre</h2><div class="genres"><a href="/idle-games/">Idle games</a><a href="/tower-defense-games/">Tower defense games</a><a href="/puzzle-games/">Puzzle games</a><a href="/strategy-games/">Strategy games</a><a href="/roguelike-games/">Roguelike games</a><a href="/simulation-games/">Simulation games</a><a href="/party-trivia-games/">Party &amp; trivia games</a><a href="/action-games/">Action games</a><a href="/apps/">Android apps</a></div></section></div></main>
+<footer><div class="wrap"><a href="/"><b class="brand"><svg width="38" height="34" viewBox="0 0 38 34" fill="#64f3d2"><path d="M0 33v-8h4v-8h4V9h4V1h12v8h-4v8h-4v8h-4v8z"/><path d="M18 33v-7h4v-8h4v-6h3v6h4v8h4v7z" fill="#a396ff"/></svg>Aeolian<span>codelab</span></b></a><span>© 2026 Aeolian codelab</span>
+<aside><a href="/#games">All games</a><a href="/#studio">Studio</a><a href="mailto:aeoliancodelab@gmail.com">Contact <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></aside></div></footer>
 </body>
 </html>
